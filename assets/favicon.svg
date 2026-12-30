@@ -1,19 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="50%" stop-color="#0ea5e9"/>
-      <stop offset="100%" stop-color="#6366f1"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="8" fill="url(#g)"/>
-  <text
-    x="16" y="22"
-    font-family="system-ui, -apple-system, sans-serif"
-    font-size="13"
-    font-weight="700"
-    fill="white"
-    text-anchor="middle"
-    letter-spacing="-0.5"
-  >SK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="32" fill="#0f2147"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M32 11a21 21 0 1 1-18.2 31.5" stroke="#ff7fae"/>
+    <path d="M20 32a12 12 0 0 1 24 0" stroke="#fdbb12"/>
+  </g>
+  <circle cx="32" cy="32" r="5" fill="#f02941"/>
 </svg>
