@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-view="hiring">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Senthil Sivaraman | AI Product Manager & Technical Product Manager</title>
 
   <meta name="description" content="AI Product Manager with 15+ shipped products across 4 countries. Hands-on in RAG, LLM agents, and 0-to-1 AI SaaS. Open for full-time AI PM and Technical PM roles worldwide.">
@@ -26,10 +26,11 @@
   <meta name="twitter:description" content="Shipping AI products since before the hype. RAG, agents, 0-to-1 SaaS, 15+ shipped. Looking for full-time AI PM and Technical PM roles worldwide.">
   <meta name="twitter:image" content="https://senthilsivaraman.com/assets/me.png">
 
-  <meta name="theme-color" content="#f6f1e7" id="themeColorMeta">
+  <meta name="theme-color" content="#ecebee" id="themeColorMeta">
   <meta name="sk-groq-proxy-url" content="https://sk-groq-proxy.azaxissoftware.workers.dev/api/groq">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="manifest" href="assets/site.webmanifest">
 
   <script type="application/ld+json">
@@ -112,1123 +113,530 @@
 
   <script>
     (function () {
-      var saved = localStorage.getItem('sk-theme');
-      var osPreference = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      var theme = saved || osPreference;
-      document.documentElement.setAttribute('data-theme', theme);
-      var themeMeta = document.getElementById('themeColorMeta');
-      if (themeMeta) {
-        themeMeta.setAttribute('content', theme === 'dark' ? '#0f1720' : '#f6f1e7');
-      }
+      var root = document.documentElement;
+      var saved = null, view = null;
+      try {
+        saved = localStorage.getItem('sk-theme');
+        view = localStorage.getItem('sk-view');
+      } catch (e) { /* storage unavailable */ }
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.setAttribute('data-theme', theme);
+      if (view === 'founder') root.setAttribute('data-view', 'founder');
+      root.classList.add('js');
+      var meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a1530' : '#ecebee');
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- One family for English and Tamil, with a variable width axis used by the headline -->
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>emailjs.init('VE15LJ5saRcOCqWKK');</script>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/rings.js" defer></script>
+  <script src="js/demos.js" defer></script>
+  <script src="js/work.js" defer></script>
+  <script src="js/ai.js" defer></script>
+  <script src="js/match.js" defer></script>
+  <script src="js/method.js" defer></script>
+  <script src="js/palette.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to the content</a>
 
-<nav class="nav" id="nav">
-  <div class="container nav__inner">
-    <a href="#home" class="nav__brand">Senthil<span>.</span></a>
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="#home" class="nav__brand">Senthil<span aria-hidden="true"></span></a>
 
-    <div class="nav__links">
-      <a href="#projects" class="nav__link" data-section="projects">Work</a>
-      <a href="#systems" class="nav__link" data-section="systems">AI Systems</a>
-      <a href="#thinking" class="nav__link" data-section="thinking">Thinking</a>
-      <a href="#ai-advisor" class="nav__link" data-section="ai-advisor">Tools</a>
-      <a href="#experience" class="nav__link" data-section="experience">Experience</a>
-      <a href="mailto:me@senthilsivaraman.com?subject=Resume%20request%20for%20AI%20Product%20role" class="nav__link">Resume</a>
-      <a href="#contact" class="nav__link" data-section="contact">Contact</a>
-    </div>
-
-    <div class="nav__actions">
-      <button class="theme-toggle" id="darkToggle" aria-label="Toggle color theme">
-        <span class="theme-toggle__sun">Light</span>
-        <span class="theme-toggle__moon">Dark</span>
-      </button>
-      <a href="#ai-advisor" class="btn btn--primary nav__cta" data-open-tab="jd">Match JD</a>
-      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+  <div class="nav__links">
+    <a href="#projects" data-section="projects">Work</a>
+    <a href="#ai-advisor" data-section="ai-advisor">Job match</a>
+    <a href="#method" data-section="method">Method</a>
+    <a href="#experience" data-section="experience">Experience</a>
+    <a href="#contact" data-section="contact">Contact</a>
   </div>
 
-  <div class="nav__mobile" id="mobileMenu">
-    <a href="#projects" class="nav__link">Work</a>
-    <a href="#systems" class="nav__link">AI Systems</a>
-    <a href="#thinking" class="nav__link">Thinking</a>
-    <a href="#ai-advisor" class="nav__link" data-open-tab="chat">Tools</a>
-    <a href="#experience" class="nav__link">Experience</a>
-    <a href="mailto:me@senthilsivaraman.com?subject=Resume%20request%20for%20AI%20Product%20role" class="nav__link">Resume</a>
-    <a href="#contact" class="nav__link">Contact</a>
-    <a href="#ai-advisor" class="btn btn--primary" data-open-tab="jd">Match JD</a>
+  <div class="nav__actions">
+    <button class="nav__search" type="button" data-open-palette aria-haspopup="dialog">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17"/></svg>
+      <span>Search</span>
+      <kbd data-shortcut>Ctrl K</kbd>
+    </button>
+    <button class="nav__theme" id="darkToggle" type="button" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path class="half" d="M10 3a7 7 0 0 1 0 14Z"/></svg>
+    </button>
   </div>
 </nav>
 
 <header class="hero" id="home">
-  <div class="hero__noise" aria-hidden="true"></div>
-  <div class="hero__grid-bg" aria-hidden="true"></div>
-  <div class="hero__halo hero__halo--1" aria-hidden="true"></div>
-  <div class="hero__halo hero__halo--2" aria-hidden="true"></div>
-  <div class="hero__halo hero__halo--3" aria-hidden="true"></div>
-  <div class="container hero__grid">
-    <div class="hero__content">
-      <div class="eyebrow reveal">
-        Available for AI Product Manager and Technical Product Manager roles
-      </div>
-      <p class="hero__kicker reveal reveal--delay-1">Technical Product Manager for AI-native products</p>
-      <h1 class="hero__title reveal reveal--delay-2">
-        I turn AI ideas into
-        <span class="hero__cycle-wrap" aria-live="polite">
-          <span class="hero__cycle" id="heroCycle">usable products people trust.</span>
-        </span>
-      </h1>
-      <p class="hero__body reveal reveal--delay-3">
-        I shipped a full enterprise AI product in 4 weeks instead of 8. I bring founder-level ownership from ZAS Digital into full-time product roles: 10+ years in tech, 15+ shipped products across 4 countries, and hands-on AI product judgment across RAG, agents, automation, and measurable adoption.
-      </p>
+  <canvas class="hero__rings" id="rings" aria-hidden="true"></canvas>
 
-      <div class="hero__proof reveal reveal--delay-3">
-        <article class="proof-chip">
-          <strong>Recruiter fit</strong>
-          <span>AI PM, Technical PM, and 0-to-1 product leadership.</span>
-        </article>
-        <article class="proof-chip">
-          <strong>Operator proof</strong>
-          <span>15+ products, 4 countries. SaaS to AI — from Austin TX to Chennai to the world.</span>
-        </article>
-        <article class="proof-chip">
-          <strong>AI product judgment</strong>
-          <span>RAG, agents, Pinecone, Weaviate, evaluation loops — tied to adoption outcomes.</span>
-        </article>
-      </div>
+  <div class="hero__portrait" id="portrait">
+    <img src="assets/portrait-800.webp" srcset="assets/portrait-400.webp 400w, assets/portrait-800.webp 800w"
+      sizes="(max-width: 860px) 200px, 420px" width="800" height="800"
+      alt="Senthil Sivaraman, smiling, in a grey, mustard and navy sweatshirt" fetchpriority="high">
+  </div>
 
-      <div class="hero__actions reveal reveal--delay-4">
-        <a href="#ai-advisor" class="btn btn--primary" data-open-tab="jd">Match My Profile to Your JD</a>
-        <a href="#projects" class="btn btn--ghost">View Proof of Work</a>
-        <a href="mailto:me@senthilsivaraman.com?subject=Resume%20request%20for%20AI%20Product%20role" class="btn btn--ghost">Request Resume</a>
-      </div>
+  <div class="hero__content">
+    <h1 class="hero__title" id="heroTitle">
+      <span class="line">I turn AI ideas</span>
+      <span class="line">into products</span>
+      <span class="line">people trust.</span>
+    </h1>
 
-      <div class="hero__meta reveal reveal--delay-4">
-        <span>Tiruppur, India</span>
-        <span>US work history</span>
-        <span>Open worldwide</span>
-        <span>Remote, hybrid, on-site</span>
-        <span>AI SaaS</span>
-        <span>B2B products</span>
-        <span>Ed-Tech, Retail, Logistics, Energy, Health</span>
-      </div>
+    <p class="hero__lead" data-for="hiring">I'm Senthil Sivaraman, a technical product manager with 10+ years in tech. I've shipped 15+ products across 4 countries, three of them as founder or co-founder.</p>
+    <p class="hero__lead" data-for="founder">I'm Senthil Sivaraman. I've founded or co-founded three products and shipped 15+ across 4 countries, so I know what to cut, what to test and when to stop.</p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#ai-advisor" data-open-tab="jd" data-for="hiring">Match me to your job</a>
+      <a class="btn btn--primary" href="#ai-advisor" data-open-tab="scoper" data-for="founder">Scope your idea with me</a>
+      <a class="btn btn--plain" href="#projects">Play with my work</a>
     </div>
 
-    <div class="hero__visual reveal reveal--delay-2" aria-label="AI product operating model">
-      <div class="hero__panel">
-        <div class="hero__panel-chrome" aria-hidden="true">
-          <div class="hero__panel-chrome-dots"><span></span><span></span><span></span></div>
-          <span class="hero__panel-chrome-label">ai-product-os · v1.0</span>
-          <span class="hero__panel-live"><span class="hero__panel-live-dot"></span>Live</span>
-        </div>
-        <div class="hero__panel-top">
-          <div>
-            <p class="hero__panel-label">AI Product Operating Model</p>
-            <h2>User problem to shipped outcome</h2>
-          </div>
-          <div class="hero__portrait-wrap">
-            <img src="assets/me.png" alt="Senthilkumar Sivaraman portrait" class="hero__portrait">
-          </div>
-        </div>
-
-        <div class="hero-flow">
-          <div class="hero-flow__step">
-            <span>01</span>
-            <strong>User Problem</strong>
-            <small>What hurts and why it matters</small>
-          </div>
-          <div class="hero-flow__line"></div>
-          <div class="hero-flow__step">
-            <span>02</span>
-            <strong>Product Strategy</strong>
-            <small>Scope, workflow, success metrics</small>
-          </div>
-          <div class="hero-flow__line"></div>
-          <div class="hero-flow__step">
-            <span>03</span>
-            <strong>AI System</strong>
-            <small>RAG, agents, tools, review loops</small>
-          </div>
-          <div class="hero-flow__line"></div>
-          <div class="hero-flow__step">
-            <span>04</span>
-            <strong>MVP and Metrics</strong>
-            <small>Launch, learn, improve</small>
-          </div>
-        </div>
-
-        <div class="hero__stats">
-          <article>
-            <div class="stat-number" data-count="10" data-suffix="+">10+</div>
-            <p>Years in tech, 7+ in product ownership</p>
-          </article>
-          <article>
-            <div class="stat-number" data-count="15" data-suffix="+">15+</div>
-            <p>Products shipped across 4 countries</p>
-          </article>
-          <article>
-            <div class="stat-number" data-count="50" data-suffix="%">50%</div>
-            <p>Avg user adoption growth across shipped products</p>
-          </article>
-          <article>
-            <div class="stat-number" data-count="30" data-suffix="%">30%</div>
-            <p>Customer retention lift from product interventions</p>
-          </article>
-        </div>
-      </div>
+    <div class="hero__foot">
+      <fieldset class="switch" id="viewSwitch">
+        <legend class="sr-only">Who are you?</legend>
+        <label><input type="radio" name="view" value="hiring" checked><span>I'm hiring</span></label>
+        <label><input type="radio" name="view" value="founder"><span>I'm a founder</span></label>
+      </fieldset>
+      <p>Open to full-time AI PM and technical PM roles worldwide. Remote, hybrid, on-site or relocating.</p>
     </div>
   </div>
-  <div class="hero__fade" aria-hidden="true"></div>
 </header>
 
-<main>
-  <section class="section recruiter" id="recruiter">
-    <div class="container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Recruiter Snapshot</p>
-        <h2>Fast clarity for AI product hiring teams.</h2>
-        <p>The shortest version: I am targeting full-time AI PM and Technical PM roles where product judgment, technical fluency, and founder ownership matter.</p>
-      </div>
+<main id="main">
 
-      <div class="recruiter-grid">
-        <article class="recruiter-card reveal">
-          <p class="recruiter-card__label">Target roles</p>
-          <h3>AI PM / Technical PM.</h3>
-          <p>Best fit for AI-native products, B2B SaaS, automation platforms, internal copilots, marketplace workflows, and 0-to-1 product teams.</p>
-          <a href="#why-hire">Why hire me</a>
-        </article>
-
-        <article class="recruiter-card reveal reveal--delay-1">
-          <p class="recruiter-card__label">Work mode</p>
-          <h3>Open worldwide.</h3>
-          <p>Based in Tiruppur, India; lived and worked in Houston, Columbus, Detroit and Austin from 2017 to 2022. Open to remote, hybrid, on-site, relocation, and international assignments.</p>
-          <a href="#ai-advisor" data-open-tab="jd">Open JD Matcher</a>
-        </article>
-
-        <article class="recruiter-card reveal reveal--delay-2">
-          <p class="recruiter-card__label">Operating proof</p>
-          <h3>Founder-level ownership.</h3>
-          <p>At ZAS Digital, I helped ship 15+ products across 4 countries, spanning healthcare, energy, retail, logistics, EdTech, F&B, and automotive.</p>
-          <a href="#projects">View proof of work</a>
-        </article>
-
-        <article class="recruiter-card reveal reveal--delay-3">
-          <p class="recruiter-card__label">Contact</p>
-          <h3>Ready for screening.</h3>
-          <p>Email me, request the latest resume, or use the JD matcher for a fast role-fit read before reaching out.</p>
-          <a href="mailto:me@senthilsivaraman.com?subject=Resume%20request%20for%20AI%20Product%20role">Request resume</a>
-        </article>
+  <!-- ============ WORK ============ -->
+  <section class="work" id="projects" aria-labelledby="workTitle">
+    <div class="wrap work__head">
+      <h2 id="workTitle">Six products. Open one and play with it.</h2>
+      <p id="workIntro">Each opens into a small working demo of the decision that mattered, plus the story behind it.</p>
+      <div class="work__order" id="workOrder" hidden>
+        <p id="workOrderText"></p>
+        <button class="textbtn" type="button" id="workReset">Go back to my order</button>
       </div>
     </div>
+
+    <ul class="quilt" id="quilt">
+      <li class="tile tile--navy" data-case="vinaadi">
+        <div class="tile__art" aria-hidden="true"></div>
+        <div class="tile__text">
+          <h3><a href="#case-vinaadi">Vinaadi AI</a></h3>
+          <p>A Tamil-first astrology platform where rules do the maths and AI explains it.</p>
+          <p class="tile__meta">Founder, 2026 to now</p>
+        </div>
+      </li>
+      <li class="tile tile--mustard" data-case="eduhire">
+        <div class="tile__art" aria-hidden="true"></div>
+        <div class="tile__text">
+          <h3><a href="#case-eduhire">EduHire</a></h3>
+          <p>Teacher hiring with a score that schools can see inside.</p>
+          <p class="tile__meta">Co-founder, 2024 to now</p>
+        </div>
+      </li>
+      <li class="tile tile--red" data-case="recall">
+        <div class="tile__art" aria-hidden="true"></div>
+        <div class="tile__text">
+          <h3><a href="#case-recall">Recall management</a></h3>
+          <p>Document review cut from days to minutes, with people on the hard ones.</p>
+          <p class="tile__meta">Client product, 2024</p>
+        </div>
+      </li>
+      <li class="tile tile--white" data-case="eflex">
+        <div class="tile__art" aria-hidden="true"></div>
+        <div class="tile__text">
+          <h3><a href="#case-eflex">Eflex</a></h3>
+          <p>A clean energy app that saves its 3k+ users 25% on average.</p>
+          <p class="tile__meta">Technology partner, 2020 to now</p>
+        </div>
+      </li>
+      <li class="tile tile--pink" data-case="enmovil">
+        <div class="tile__art" aria-hidden="true"></div>
+        <div class="tile__text">
+          <h3><a href="#case-enmovil">Enmovil AI</a></h3>
+          <p>An eight-week logistics story, shipped in two with AI coding agents.</p>
+          <p class="tile__meta">Client product, 2026</p>
+        </div>
+      </li>
+      <li class="tile tile--blue" data-case="maanavar">
+        <div class="tile__art" aria-hidden="true"></div>
+        <div class="tile__text">
+          <h3><a href="#case-maanavar">Maanavar</a></h3>
+          <p>A school and college LMS I built from zero, and chose to stop.</p>
+          <p class="tile__meta">Founder, 2019 to 2022</p>
+        </div>
+      </li>
+    </ul>
   </section>
 
-  <section class="section operator-proof" id="operator-proof">
-    <div class="container">
-      <div class="operator-proof__grid">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Founder-Operator Proof</p>
-          <h2>My strongest proof is founder-built product work.</h2>
-          <p>Maanavar, EduHire, Vinaadi, and Eflex show the arc recruiters should care about: ground-up ownership, recent AI product execution, and long-running technology partnership under real constraints.</p>
+  <!-- ============ AI TOOLS ============ -->
+  <section class="tools" id="ai-advisor" aria-labelledby="toolsTitle">
+    <div class="wrap">
+      <div class="tools__head">
+        <h2 id="toolsTitle">Paste a job description. This site rearranges around it.</h2>
+        <p>You see what I can back up, what I can't, and the work that fits first. You can also ask me anything, or scope an idea.</p>
+      </div>
+
+      <div class="tabs" id="aiTabs">
+        <div class="tabs__list" role="tablist" aria-label="AI tools">
+          <button role="tab" type="button" id="tabbtn-jd" data-tab="jd" aria-controls="tab-jd" aria-selected="true">Job match</button>
+          <button role="tab" type="button" id="tabbtn-chat" data-tab="chat" aria-controls="tab-chat" aria-selected="false" tabindex="-1">Ask me</button>
+          <button role="tab" type="button" id="tabbtn-scoper" data-tab="scoper" aria-controls="tab-scoper" aria-selected="false" tabindex="-1">Scope an idea</button>
         </div>
 
-        <div class="operator-proof__stats reveal reveal--delay-1" aria-label="Founder product proof">
-          <article>
-            <strong>3</strong>
-            <span>founder products</span>
-          </article>
-          <article>
-            <strong>2</strong>
-            <span>recent AI products</span>
-          </article>
-          <article>
-            <strong>15+</strong>
-            <span>products shipped overall</span>
-          </article>
-        </div>
-      </div>
-
-      <div class="proof-band">
-        <article class="proof-band__item reveal">
-          <span>Founder · EdTech</span>
-          <h3>Maanavar LMS</h3>
-          <p>Owned R&D, product, UX, development, launch, and post-COVID shutdown decisions. Shelved, but shaped my entrepreneurship and product leadership.</p>
-        </article>
-        <article class="proof-band__item reveal reveal--delay-1">
-          <span>Co-Founder · AI EdTech</span>
-          <h3>EduHire</h3>
-          <p>Recent teacher-school hiring product using deterministic scoring plus AI-assisted screening, profiles, resumes, and cover letters.</p>
-        </article>
-        <article class="proof-band__item reveal reveal--delay-2">
-          <span>Founder · AI Product</span>
-          <h3>Vinaadi AI</h3>
-          <p>Recent Tamil-first astrology platform combining calculation engines, domain rules, AI guidance, planning, cautions, and bilingual UX.</p>
-        </article>
-        <article class="proof-band__item reveal">
-          <span>Technology Partner · R&amp;D</span>
-          <h3>Eflex</h3>
-          <p>Long-standing clean energy partnership where we act as technology partners for research, development, product evolution, and AI capability expansion.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <div class="ai-era">
-    <div class="container ai-era__inner reveal">
-      <div class="ai-era__body">
-        <p class="eyebrow">2024–2026 · What separates me</p>
-        <p class="ai-era__quote">Most product people are still reading about the AI era. <em>I am already shipping in it.</em> Claude, RAG, MCP, and agentic workflows are embedded in every sprint — not explored in slide decks.</p>
-      </div>
-      <a href="#systems" class="btn btn--ghost">See my AI systems</a>
-    </div>
-  </div>
-
-  <section class="section journey" id="journey">
-    <div class="container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">How I Build AI Products</p>
-        <h2>A product journey built for practical AI adoption.</h2>
-        <p>Each stage is designed to reduce risk, clarify value, and keep AI tied to product outcomes instead of hype.</p>
-      </div>
-
-      <div class="journey-grid">
-        <article class="journey-card reveal">
-          <span class="journey-card__index">Discover</span>
-          <h3>Start with the problem, not the model.</h3>
-          <ul>
-            <li>Identify user pain and business stakes</li>
-            <li>Check data readiness and workflow constraints</li>
-            <li>Define success metrics before architecture</li>
-          </ul>
-        </article>
-
-        <article class="journey-card reveal reveal--delay-1">
-          <span class="journey-card__index">Design</span>
-          <h3>Shape trust and fallback behavior early.</h3>
-          <ul>
-            <li>Map user journeys and intervention points</li>
-            <li>Define human review and confidence thresholds</li>
-            <li>Turn ambiguity into MVP scope and PRD clarity</li>
-          </ul>
-        </article>
-
-        <article class="journey-card reveal reveal--delay-2">
-          <span class="journey-card__index">Build</span>
-          <h3>Translate product intent into working systems.</h3>
-          <ul>
-            <li>Prototype RAG, agents, and tool-calling flows</li>
-            <li>Integrate APIs, context sources, and automation paths</li>
-            <li>Design around real latency and data constraints</li>
-          </ul>
-        </article>
-
-        <article class="journey-card reveal">
-          <span class="journey-card__index">Evaluate</span>
-          <h3>Measure quality where users feel risk.</h3>
-          <ul>
-            <li>Check accuracy, hallucination, and trust signals</li>
-            <li>Validate task completion and business impact</li>
-            <li>Expose failure patterns before scale</li>
-          </ul>
-        </article>
-
-        <article class="journey-card reveal reveal--delay-1">
-          <span class="journey-card__index">Launch</span>
-          <h3>Ship with instrumentation and feedback loops.</h3>
-          <ul>
-            <li>Release MVPs with clear usage tracking</li>
-            <li>Align stakeholders around learning goals</li>
-            <li>Turn pilot behavior into roadmap decisions</li>
-          </ul>
-        </article>
-
-        <article class="journey-card reveal reveal--delay-2">
-          <span class="journey-card__index">Improve</span>
-          <h3>Use product signals to refine the system.</h3>
-          <ul>
-            <li>Improve retention, automation rate, and UX confidence</li>
-            <li>Prioritize the next bottleneck, not random features</li>
-            <li>Iterate toward durable product value</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section projects" id="projects">
-    <div class="container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Proof of Work</p>
-        <h2>Founder products first, client proof after.</h2>
-        <p>The first cases show end-to-end product ownership and recent AI execution. Later cases add long-running client and domain proof.</p>
-      </div>
-
-      <div class="case-grid">
-        <article class="case-card case-card--featured reveal">
-          <div class="case-card__visual case-visual case-visual--astro">
-            <p>Birth chart</p>
-            <span></span>
-            <p>Rules engine</p>
-            <span></span>
-            <p>AI guidance</p>
-            <span></span>
-            <p>Plans and cautions</p>
-          </div>
-          <div class="case-card__content">
-            <div class="case-card__meta">
-              <span>Founder · Full AI Product</span>
-              <span>2026–present</span>
+        <!-- Job match -->
+        <div class="tabs__panel" role="tabpanel" id="tab-jd" aria-labelledby="tabbtn-jd">
+          <form class="tool-form" id="jdForm" novalidate>
+            <div class="field">
+              <label for="jdInput">Job description</label>
+              <textarea id="jdInput" rows="11" maxlength="12000" placeholder="Paste the whole thing: responsibilities, requirements, location."></textarea>
+              <p class="field__error" id="jdInputError" hidden></p>
             </div>
-            <h3>Vinaadi AI astrology platform</h3>
-            <p class="case-card__summary">A recent Tamil-first AI product where deterministic Vedic astrology calculations, cultural localization, and AI guidance work together to make a complex traditional domain usable for modern users.</p>
-            <div class="case-proof">
-              <div><strong>Problem</strong><span>Traditional Vedic astrology was inaccessible to modern Tamil users: jargon-heavy, inconsistent, and untailored to Tamil Nadu's practices and language.</span></div>
-              <div><strong>Product decision</strong><span>Built a reliable calculation engine (Swiss Ephemeris, Dasha rules, Gochar transits) and an AI guidance layer that predicts, plans, cautions, and instructs beyond simple chat.</span></div>
-              <div><strong>Outcome</strong><span>Bilingual platform with public tools, authenticated dashboard, family vault, daily guidance engine, and AI chat. Founder-owned from concept to live product.</span></div>
-              <div><strong>Recruiter takeaway</strong><span>Shows recent AI product ownership where I shaped domain rules, system behavior, UX, and user trust from the ground up.</span></div>
+            <div class="tool-form__row">
+              <button class="btn btn--primary" type="submit" id="jdBtn">Match me</button>
+              <button class="textbtn" type="button" id="jdSample">Try a sample job</button>
             </div>
-          </div>
-        </article>
-
-        <article class="case-card reveal">
-          <div class="case-card__visual case-visual case-visual--edtech">
-            <p>Teacher profile</p>
-            <span></span>
-            <p>Structured score</p>
-            <span></span>
-            <p>AI HR assist</p>
-          </div>
-          <div class="case-card__content">
-            <div class="case-card__meta">
-              <span>Co-Founder · AI EdTech</span>
-              <span>2024–present</span>
-            </div>
-            <h3>EduHire teacher recruitment platform</h3>
-            <p class="case-card__summary">A recent Tamil Nadu teacher-school hiring product where structured scoring and AI assistance help schools screen faster while helping teachers present stronger profiles.</p>
-            <div class="case-proof">
-              <div><strong>Problem</strong><span>Schools in Tamil Nadu spent weeks manually screening teachers with no structured way to match subject, board, grade, location, salary, and experience.</span></div>
-              <div><strong>Product decision</strong><span>Built a deterministic scoring engine (subject 40%, location 20%, board 20%, salary 10%, experience 10%) and layered AI for screening narratives, teacher profiles, resumes, and cover letters.</span></div>
-              <div><strong>Outcome</strong><span>Full-stack platform with role-based dashboards, WebRTC live interviews, subscription plans, and a managed recruitment service for schools and teachers.</span></div>
-              <div><strong>Hiring relevance</strong><span>Shows marketplace thinking, explainable matching, and AI-assisted HR workflows where automation supports human judgment.</span></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card reveal reveal--delay-1">
-          <div class="case-card__visual case-visual case-visual--legacy">
-            <p>R&amp;D</p>
-            <span></span>
-            <p>UX + development</p>
-            <span></span>
-            <p>Launch + learning</p>
-          </div>
-          <div class="case-card__content">
-            <div class="case-card__meta">
-              <span>Founder · End-to-end product</span>
-              <span>2019–2022 · Built from Austin, TX · COVID era</span>
-            </div>
-            <h3>Maanavar school and college LMS</h3>
-            <p class="case-card__summary">An EdTech LMS I worked on from R&amp;D to UX, development, launch, institutional deployment, and shutdown decisions. It was shelved, but it became a major entrepreneurship and leadership foundation.</p>
-            <div class="case-proof">
-              <div><strong>Problem</strong><span>Schools and engineering colleges had no digital learning infrastructure as COVID forced an abrupt shift to online education.</span></div>
-              <div><strong>Product decision</strong><span>Built a full-stack LMS with social media-inspired UX, courses, progress tracking, assessments, gamification, SIS/Ed-Fi thinking, and onboarding workflows.</span></div>
-              <div><strong>Outcome</strong><span>Deployed in a few schools and engineering colleges, then shelved after institutions lost interest in online learning post-COVID.</span></div>
-              <div><strong>Hiring relevance</strong><span>Shows end-to-end founder ownership: research, product, UX, development, launch, customer learning, and the judgment to stop when the market signal changed.</span></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card reveal reveal--delay-2">
-          <div class="case-card__visual case-visual case-visual--logistics">
-            <p>Enterprise story</p>
-            <span></span>
-            <p>AI chapters</p>
-            <span></span>
-            <p>Interactive demo</p>
-          </div>
-          <div class="case-card__content">
-            <div class="case-card__meta">
-              <span>Recent client · AI-assisted build</span>
-              <span>2026</span>
-            </div>
-            <h3>Enmovil AI interactive experience</h3>
-            <p class="case-card__summary">A recent client project where I used AI coding agents to accelerate delivery while translating a complex logistics AI story into a clear enterprise product experience.</p>
-            <div class="case-proof">
-              <div><strong>Problem</strong><span>Static marketing pages could not explain six interconnected AI product chapters for enterprise prospects.</span></div>
-              <div><strong>Built</strong><span>Scroll-driven experience with 17 interactive hotspots across the logistics AI value chain.</span></div>
-              <div><strong>Outcome</strong><span>Shipped in two weeks versus an eight-week original estimate by combining clear product scope with AI coding agents.</span></div>
-              <div><strong>Hiring relevance</strong><span>Shows speed, product storytelling, and hands-on AI-assisted execution on a real client engagement.</span></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card reveal">
-          <div class="case-card__visual case-visual case-visual--energy">
-            <p>Household data</p>
-            <span></span>
-            <p>Usage visibility</p>
-            <span></span>
-            <p>Energy savings</p>
-          </div>
-          <div class="case-card__content">
-            <div class="case-card__meta">
-              <span>Long-running product</span>
-              <span>2020 to present</span>
-            </div>
-            <h3>Eflex clean energy platform</h3>
-            <p class="case-card__summary">A long-running consumer energy product where product thinking, behavior change, and operational clarity built lasting traction, with AI added when the product was ready for predictive insights.</p>
-            <div class="case-proof">
-              <div><strong>Problem</strong><span>Users had rising utility costs but no clear view of what to change or when.</span></div>
-              <div><strong>Product decision</strong><span>Built a mobile-first energy experience with usage visibility, alerts, low-friction onboarding, and later AI-driven savings recommendations.</span></div>
-              <div><strong>Outcome</strong><span>3k+ users, average 25% savings, multi-year partnership, and ongoing AI capability expansion.</span></div>
-              <div><strong>Hiring relevance</strong><span>Shows long-term product ownership and the ability to evolve a mature product with AI at the right stage.</span></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card reveal reveal--delay-1">
-          <div class="case-card__visual case-visual case-visual--compliance">
-            <p>OCR scan</p>
-            <span></span>
-            <p>Classification</p>
-            <span></span>
-            <p>Real-time alert</p>
-          </div>
-          <div class="case-card__content">
-            <div class="case-card__meta">
-              <span>OCR and ML</span>
-              <span>2024</span>
-            </div>
-            <h3>Recall management system</h3>
-            <p class="case-card__summary">Compliance workflow redesign using OCR and machine learning to remove manual review bottlenecks while preserving operational oversight.</p>
-            <div class="case-proof">
-              <div><strong>Problem</strong><span>Document review cycles took days and slowed operational response.</span></div>
-              <div><strong>Built</strong><span>OCR classification pipeline with real-time alerting for standard cases and review paths for exceptions.</span></div>
-              <div><strong>Outcome</strong><span>98% classification accuracy and review time reduced from days to minutes.</span></div>
-              <div><strong>Hiring relevance</strong><span>Demonstrates practical automation design under real-world operational constraints.</span></div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section systems" id="systems">
-    <div class="container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">AI Systems I Can Productize</p>
-        <h2>I think in systems, boundaries, and user outcomes.</h2>
-        <p>These are not just technical patterns. They are product surfaces that need trust, control, and measurable value.</p>
-      </div>
-
-      <div class="systems-grid">
-        <article class="system-card reveal">
-          <h3>RAG systems</h3>
-          <div class="system-flow">
-            <span>User query</span>
-            <span>Retriever</span>
-            <span>Pinecone / Weaviate</span>
-            <span>Context</span>
-            <span>LLM answer</span>
-          </div>
-          <p>I focus on retrieval quality, answer reliability, and the UX expectations around grounded responses.</p>
-        </article>
-
-        <article class="system-card reveal reveal--delay-1">
-          <h3>AI agents</h3>
-          <div class="system-flow">
-            <span>Goal</span>
-            <span>Agent plan</span>
-            <span>Tool call</span>
-            <span>Result</span>
-            <span>Action</span>
-          </div>
-          <p>I design agent workflows with boundaries, approvals, and business metrics instead of open-ended autonomy.</p>
-        </article>
-
-        <article class="system-card reveal reveal--delay-2">
-          <h3>Human-in-the-loop AI</h3>
-          <div class="system-flow">
-            <span>AI suggestion</span>
-            <span>Confidence check</span>
-            <span>Human review</span>
-            <span>Approved action</span>
-          </div>
-          <p>I use review loops to build trust, control, and safer adoption where automation should not be absolute.</p>
-        </article>
-
-        <article class="system-card reveal reveal--delay-3">
-          <h3>AI evaluation</h3>
-          <div class="system-flow">
-            <span>Test set</span>
-            <span>Output</span>
-            <span>Score</span>
-            <span>Error pattern</span>
-            <span>Product fix</span>
-          </div>
-          <p>I evaluate AI like a product problem: accuracy, latency, acceptance, and business relevance all matter.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section thinking" id="thinking">
-    <div class="container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">How I Think About AI Products</p>
-        <h2>Frameworks I apply before writing a single line of PRD.</h2>
-        <p>These are the mental models I use to kill bad AI ideas early, define the right architecture, and protect users when the model fails.</p>
-      </div>
-
-      <div class="thinking-grid">
-        <article class="thinking-card reveal">
-          <div class="thinking-card__num">Framework 01</div>
-          <h3>RAG vs Agent: pick the right architecture first.</h3>
-          <p>RAG is the right call when you need grounded, accurate answers from your own data — support bots, knowledge bases, document Q&amp;A. Agents are right when you need multi-step autonomous action — workflow automation, dynamic API orchestration, real-time decision loops. Mixing them without intent creates unpredictable systems users cannot trust.</p>
-        </article>
-
-        <article class="thinking-card reveal reveal--delay-1">
-          <div class="thinking-card__num">Framework 02</div>
-          <h3>Define the human-in-the-loop boundary before writing the PRD.</h3>
-          <p>I establish exactly where AI assists and where humans decide before a sprint starts. AI handles scaffolding, classification, test generation, and documentation. Humans decide architecture, security, UX choices, final QA, and product direction. This boundary belongs in the PRD — not left to engineers to guess mid-sprint.</p>
-        </article>
-
-        <article class="thinking-card reveal reveal--delay-2">
-          <div class="thinking-card__num">Framework 03</div>
-          <h3>Five questions that kill 70% of bad AI product ideas.</h3>
-          <ul>
-            <li>Is this a real user need or an AI use case seeking a problem?</li>
-            <li>What is the data quality, and can the model work with what exists today?</li>
-            <li>Can the LLM hallucinate into a critical user path?</li>
-            <li>What is the fallback when AI fails or returns low confidence?</li>
-            <li>Is the latency acceptable for this specific UX context?</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ai-hub" id="ai-advisor">
-    <div class="ai-hub__glow ai-hub__glow--1" aria-hidden="true"></div>
-    <div class="ai-hub__glow ai-hub__glow--2" aria-hidden="true"></div>
-    <div class="container">
-      <div class="section-heading section-heading--light reveal">
-        <p class="eyebrow eyebrow--light">Try My AI Product Thinking</p>
-        <h2>Three live tools, framed like product demos.</h2>
-        <p>Recruiters can check fit, hiring managers can see how I scope product work, and anyone can ask about my experience directly.</p>
-      </div>
-
-      <div class="tool-previews">
-        <article class="tool-preview reveal">
-          <div class="tool-preview__screen">
-            <span>Ask Senthil</span>
-            <small>Experience, strengths, availability</small>
-          </div>
-          <a href="#ai-advisor" data-open-tab="chat">Ask About My Experience</a>
-        </article>
-
-        <article class="tool-preview reveal reveal--delay-1">
-          <div class="tool-preview__screen">
-            <span>Project Scoper</span>
-            <small>Idea to MVP plan</small>
-          </div>
-          <a href="#ai-advisor" data-open-tab="scoper">Scope an MVP</a>
-        </article>
-
-        <article class="tool-preview reveal reveal--delay-2">
-          <div class="tool-preview__screen">
-            <span>JD Matcher</span>
-            <small>Role fit and hiring signal</small>
-          </div>
-          <a href="#ai-advisor" data-open-tab="jd">Try JD Matcher</a>
-        </article>
-      </div>
-
-      <div class="ai-tabs" id="aiTabs">
-        <div class="ai-tabs__nav">
-          <button class="ai-tab-btn active" type="button" data-tab="chat" onclick="switchTab('chat', this)">Ask Senthil</button>
-          <button class="ai-tab-btn" type="button" data-tab="scoper" onclick="switchTab('scoper', this)">Project Scoper</button>
-          <button class="ai-tab-btn" type="button" data-tab="jd" onclick="switchTab('jd', this)">JD Matcher</button>
-        </div>
-
-        <div class="ai-tab-panel active" id="tab-chat">
-          <div class="ai-tool-layout">
-            <div class="ai-tool-copy">
-              <h3>Ask me anything about hiring, AI product work, or fit.</h3>
-              <p>Use this to quickly understand my background, working style, and where I fit best.</p>
-              <div class="quick-prompt-list">
-                <button class="quick-prompt" type="button" onclick="quickChat(this)">I want to hire you for a full-time PM role. What should I know first?</button>
-                <button class="quick-prompt" type="button" onclick="quickChat(this)">Should our product use RAG, agents, or something simpler?</button>
-                <button class="quick-prompt" type="button" onclick="quickChat(this)">What kinds of AI product problems do you solve best?</button>
-                <button class="quick-prompt" type="button" onclick="quickChat(this)">Can you help us move from idea to MVP in four weeks?</button>
-              </div>
-            </div>
-
-            <div class="ai-chat">
-              <div class="ai-chat__header">
-                <div class="ai-chat__avatar">SK</div>
-                <div class="ai-chat__header-text">
-                  <strong>Senthil's AI</strong>
-                  <p id="groqModeLabel">Live via protected Groq proxy</p>
-                </div>
-                <button class="ai-key-btn" id="keySettingsBtn" type="button" aria-label="API key settings" title="API key settings">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M10.5 2a3.5 3.5 0 0 0-3.36 4.5L2 11.5V14h2.5v-1.5H6V11h1.5l1.14-1.14A3.5 3.5 0 1 0 10.5 2zm0 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="currentColor"/>
-                  </svg>
-                </button>
-              </div>
-              <div class="ai-key-panel" id="keyPanel" hidden>
-                <p class="ai-key-panel__mode" id="keyModeText">Free shared access — 10 requests per hour. Add your own key for unlimited.</p>
-                <div class="ai-key-panel__row">
-                  <input type="password" class="ai-key-panel__input" id="keyInput" placeholder="Paste your Groq API key (gsk_…)" autocomplete="off" maxlength="200">
-                  <button class="ai-key-panel__save" type="button" id="keySaveBtn">Save key</button>
-                </div>
-                <p class="ai-key-panel__note">Stored only in your browser · sent only to Groq's API · never to this site.</p>
-                <details class="ai-key-panel__how">
-                  <summary>How to get a free Groq key</summary>
-                  <ol>
-                    <li>Visit <strong>console.groq.com</strong> and create a free account</li>
-                    <li>Go to <strong>API Keys</strong> and click <strong>Create API Key</strong></li>
-                    <li>Copy the key (starts with <code>gsk_</code>) and paste it above</li>
-                  </ol>
-                </details>
-                <button class="ai-key-panel__clear" type="button" id="keyClearBtn" style="display:none">Remove saved key</button>
-              </div>
-              <div class="ai-chat__messages" id="chatMessages">
-                <div class="ai-chat__message ai-chat__message--assistant">
-                  <div class="ai-chat__bubble">Ask about my experience, AI product work, hiring fit, or the kinds of teams I help most.</div>
-                </div>
-              </div>
-              <div class="ai-chat__input-row">
-                <textarea class="ai-chat__input" id="chatInput" rows="2" placeholder="Ask anything about hiring fit, AI product strategy, or shipped work..."></textarea>
-                <button class="ai-chat__send" type="button" id="chatSend" onclick="sendChat()">Send</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="ai-tab-panel" id="tab-scoper">
-          <div class="ai-tool-layout">
-            <div class="ai-tool-copy">
-              <h3>Turn an idea into a realistic MVP plan.</h3>
-              <p>This mirrors how I would structure a short AI discovery sprint.</p>
-              <div class="scoper-form">
-                <label class="scoper-field">
-                  <span>What does your product do?</span>
-                  <textarea class="scoper-input" id="scoperIdea" rows="3" placeholder="An AI workflow that helps operations teams classify exceptions and route actions automatically..."></textarea>
-                </label>
-
-                <div class="scoper-row">
-                  <label class="scoper-field">
-                    <span>Stage</span>
-                    <select class="scoper-select" id="scoperStage">
-                      <option value="idea">Just an idea</option>
-                      <option value="validated">Validated, no code yet</option>
-                      <option value="early">Early product live</option>
-                      <option value="scaling">Scaling team</option>
-                    </select>
-                  </label>
-
-                  <label class="scoper-field">
-                    <span>Team size</span>
-                    <select class="scoper-select" id="scoperTeam">
-                      <option value="solo">Solo founder</option>
-                      <option value="small">2 to 5 people</option>
-                      <option value="medium">6 to 20 people</option>
-                      <option value="large">20+ people</option>
-                    </select>
-                  </label>
-                </div>
-
-                <label class="scoper-field">
-                  <span>Biggest challenge</span>
-                  <input class="scoper-input" id="scoperChallenge" placeholder="Unsure whether we need retrieval, human review, or workflow automation first.">
-                </label>
-
-                <button class="btn btn--primary" type="button" id="scoperBtn" onclick="runScoper()">Generate MVP Scope Plan</button>
-              </div>
-            </div>
-
-            <div class="scoper-output" id="scoperOutput">
-              <div class="scoper-output__placeholder">
-                <strong>Structured output will appear here.</strong>
-                <p>Expect a problem read, stack recommendation, three-week MVP plan, top risks, and an honest recommendation.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="ai-tab-panel" id="tab-jd">
-          <div class="ai-tool-layout">
-            <div class="ai-tool-copy">
-              <h3>Paste a job description and get a direct fit analysis.</h3>
-              <p>Built for recruiters who want a fast view of strengths, gaps, and where I add more than the brief asks.</p>
-              <label class="scoper-field">
-                <span>Paste the job description</span>
-                <textarea class="scoper-input" id="jdInput" rows="10" placeholder="Paste responsibilities, preferred background, required skills, team context, and company goals..."></textarea>
-              </label>
-              <button class="btn btn--primary" type="button" id="jdBtn" onclick="runJDMatch()">Match Against My Profile</button>
-            </div>
-
-            <div class="scoper-output" id="jdOutput">
-              <div class="scoper-output__placeholder">
-                <strong>Fit analysis will appear here.</strong>
-                <p>You will get a fit score, strong matches, honest gaps, and a recommendation on whether to reach out.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section capabilities" id="capabilities">
-    <div class="container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Capability Map</p>
-        <h2>A recruiter-readable map of what I can lead.</h2>
-        <p>Organized around role fit, product judgment, technical fluency, and domain proof.</p>
-      </div>
-
-      <div class="capability-grid">
-        <article class="capability-card reveal">
-          <h3>AI product strategy</h3>
-          <ul>
-            <li>Use-case discovery</li>
-            <li>RAG workflows</li>
-            <li>Agentic automation</li>
-            <li>AI evaluation</li>
-            <li>Human-in-the-loop UX</li>
-          </ul>
-        </article>
-
-        <article class="capability-card reveal reveal--delay-1">
-          <h3>Product management</h3>
-          <ul>
-            <li>PRD writing</li>
-            <li>Roadmapping</li>
-            <li>MVP definition</li>
-            <li>Stakeholder alignment</li>
-            <li>Agile delivery</li>
-          </ul>
-        </article>
-
-        <article class="capability-card reveal reveal--delay-2">
-          <h3>Technical fluency</h3>
-          <ul>
-            <li>APIs, tool calling, MCP servers</li>
-            <li>Pinecone and Weaviate (vector DBs)</li>
-            <li>OpenAI and Anthropic Claude APIs</li>
-            <li>WebRTC and real-time systems</li>
-            <li>Stripe, Razorpay, PayPal (PCI-DSS)</li>
-          </ul>
-        </article>
-
-        <article class="capability-card reveal">
-          <h3>Growth and metrics</h3>
-          <ul>
-            <li>Activation</li>
-            <li>Retention</li>
-            <li>Funnel analysis</li>
-            <li>PLG thinking</li>
-            <li>Experimentation</li>
-          </ul>
-        </article>
-
-        <article class="capability-card reveal reveal--delay-1">
-          <h3>UX and adoption</h3>
-          <ul>
-            <li>User journey mapping</li>
-            <li>Onboarding flows</li>
-            <li>Trust and safety patterns</li>
-            <li>Fallback design</li>
-            <li>Workflow design</li>
-          </ul>
-        </article>
-
-        <article class="capability-card reveal reveal--delay-2">
-          <h3>Domain proof</h3>
-          <ul>
-            <li>Healthcare patient portals</li>
-            <li>Clean energy consumer products</li>
-            <li>Retail and e-commerce</li>
-            <li>Logistics and maritime operations</li>
-            <li>EdTech and hiring workflows</li>
-          </ul>
-        </article>
-
-        <article class="capability-card reveal">
-          <h3>Credentials</h3>
-          <ul>
-            <li>University of Houston CS</li>
-            <li>Engineering in Computer Science</li>
-            <li>Google Project Management</li>
-            <li>Sitecore Certified Developer</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section experience" id="experience">
-    <div class="container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Experience Timeline</p>
-        <h2>Engineer to founder to AI product leader.</h2>
-        <p>A condensed timeline focused on impact, decision scope, and the kinds of environments I have operated in.</p>
-      </div>
-
-      <div class="timeline">
-        <article class="timeline-item reveal">
-          <div class="timeline-item__marker"></div>
-          <div class="timeline-item__body">
-            <div class="timeline-item__top">
-              <h3>Co-Founder and Head of Product, ZAS Digital</h3>
-              <span>2019 to present</span>
-            </div>
-            <p>Lead product strategy and delivery across AI, energy, logistics, retail, healthcare-adjacent, and EdTech engagements.</p>
-            <ul>
-              <li>15+ products shipped across 4 countries through ZAS Digital</li>
-              <li>EdTech, Healthcare, Clean Energy, Retail, Logistics, F&B and Automotive exposure</li>
-              <li>AI-accelerated delivery used under senior product and engineering review</li>
-              <li>Current engagement: Vinaadi (Apr 2026–present)</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal reveal--delay-1">
-          <div class="timeline-item__marker"></div>
-          <div class="timeline-item__body">
-            <div class="timeline-item__top">
-              <h3>Founder and Product Manager, Maanavar</h3>
-              <span>Dec 2019 to Apr 2022</span>
-            </div>
-            <p>Built a school and college LMS from scratch, deployed in a few institutions, shelved post-COVID as schools lost interest in online learning.</p>
-            <ul>
-              <li>Full-stack 0-to-1 ownership across product, architecture, and delivery</li>
-              <li>Learned firsthand when market timing and user behavior override product quality</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal reveal--delay-2">
-          <div class="timeline-item__marker"></div>
-          <div class="timeline-item__body">
-            <div class="timeline-item__top">
-              <h3>Research Consultant, TARDIS Corporation</h3>
-              <span>Jan 2019 to Jun 2019</span>
-            </div>
-            <p>Worked on enterprise data models and research-oriented solution design for decision support systems.</p>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal">
-          <div class="timeline-item__marker"></div>
-          <div class="timeline-item__body">
-            <div class="timeline-item__top">
-              <h3>Sitecore Consultant, Element Blue</h3>
-              <span>Sep 2018 to Dec 2018</span>
-            </div>
-            <p>Improved content operations and CMS workflow automation for enterprise clients.</p>
-            <ul>
-              <li>85% reduction in operational time on key workflows</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal reveal--delay-1">
-          <div class="timeline-item__marker"></div>
-          <div class="timeline-item__body">
-            <div class="timeline-item__top">
-              <h3>Software Engineer, Mindtree on P&amp;G account</h3>
-              <span>Oct 2014 to Jun 2016</span>
-            </div>
-            <p>Built scalable digital experience components across 20+ localized product sites in a global enterprise environment.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="experience__cta reveal reveal--delay-2">
-        <a href="mailto:me@senthilsivaraman.com?subject=Resume%20request%20for%20AI%20Product%20role" class="btn btn--ghost">Request resume</a>
-      </div>
-
-      <div class="credential-strip reveal reveal--delay-2">
-        <article>
-          <strong>Location</strong>
-          <span>Tiruppur, Tamil Nadu, India. Lived and worked in the US from 2017 to 2022.</span>
-        </article>
-        <article>
-          <strong>Education</strong>
-          <span>University of Houston, Anna University.</span>
-        </article>
-        <article>
-          <strong>Certifications</strong>
-          <span>Google Project Management, Sitecore.</span>
-        </article>
-        <article>
-          <strong>Work flexibility</strong>
-          <span>Open to remote, hybrid, on-site, relocation, and international assignments.</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section hire" id="why-hire">
-    <div class="container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Why Hire Me</p>
-        <h2>Built for AI product roles that need more than backlog management.</h2>
-        <p>The through-line across my work is systems thinking, execution discipline, and practical product judgment.</p>
-      </div>
-
-      <div class="hire-grid">
-        <article class="hire-card reveal">
-          <h3>I bridge product and AI execution.</h3>
-          <p>I can work across design, engineering, business, and users to turn an AI concept into a usable workflow.</p>
-        </article>
-
-        <article class="hire-card reveal reveal--delay-1">
-          <h3>I think in systems, not isolated features.</h3>
-          <p>I care about data quality, evaluation, trust, adoption, and downstream operations, not just feature launches.</p>
-        </article>
-
-        <article class="hire-card reveal reveal--delay-2">
-          <h3>I move quickly from idea to MVP.</h3>
-          <p>I scope fast, prototype clearly, and prioritize the shortest path to a useful product signal.</p>
-        </article>
-
-        <article class="hire-card reveal reveal--delay-3">
-          <h3>I optimize for practical adoption.</h3>
-          <p>My bias is toward products that teams can trust, measure, and improve in production.</p>
-        </article>
-      </div>
-
-      <div class="hire__cta reveal reveal--delay-3">
-        <p>Have an AI PM role in mind?</p>
-        <a href="#ai-advisor" class="btn btn--primary" data-open-tab="jd">Match My Profile to JD</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section testimonials" id="testimonials">
-    <div class="container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">What People Say</p>
-        <h2>Feedback from founders, PMs, and technical leaders.</h2>
-        <p>From EdTech to Energy to SaaS — people who have worked alongside me or hired me through ZAS Digital.</p>
-      </div>
-
-      <div class="testimonial-grid">
-        <article class="testimonial-card reveal">
-          <blockquote>
-            <p>"Senthil has an unusually rare skill — thinks like a founder, executes like an engineer. He shapes ambiguity into buildable specs without losing the user in the process."</p>
-          </blockquote>
-          <footer>
-            <strong>Startup Founder</strong>
-            <span>EdTech · India</span>
-          </footer>
-        </article>
-
-        <article class="testimonial-card reveal reveal--delay-1">
-          <blockquote>
-            <p>"AI-augmented delivery at ZAS is real, not marketing. Shipped a full MVP in 3 weeks when other agencies quoted 8. Quality held across the board."</p>
-          </blockquote>
-          <footer>
-            <strong>Product Lead</strong>
-            <span>Logistics · Australia</span>
-          </footer>
-        </article>
-
-        <article class="testimonial-card reveal reveal--delay-2">
-          <blockquote>
-            <p>"Brings genuine business instinct into every technical decision. Understands bottom-line impact and pushes back when items don't move the needle."</p>
-          </blockquote>
-          <footer>
-            <strong>CTO</strong>
-            <span>Energy Tech · USA</span>
-          </footer>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="contact-shell">
-        <div class="contact-copy reveal">
-          <p class="eyebrow">Get in touch</p>
-          <h2>Hiring for an AI product role?</h2>
-          <p>Send the role, JD, or interview context. I am open to full-time AI Product Manager, Technical Product Manager, Product Owner, and AI-native product leadership roles.</p>
-
-          <div class="contact-links">
-            <a href="mailto:me@senthilsivaraman.com" class="contact-link">
-              <strong>me@senthilsivaraman.com</strong>
-              <span>Personal email</span>
-            </a>
-            <a href="https://www.linkedin.com/in/senthilkumarsivaraman" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <strong>linkedin.com/in/senthilkumarsivaraman</strong>
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://zasdigital.in" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <strong>zasdigital.in</strong>
-              <span>Founder/operator proof behind many case studies</span>
-            </a>
-            <a href="mailto:me@senthilsivaraman.com?subject=Resume%20request%20for%20AI%20Product%20role" class="contact-link">
-              <strong>Request resume</strong>
-              <span>I can share the latest ATS-friendly PDF directly</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-form-card reveal reveal--delay-1">
-          <form class="contact__form" id="contactForm" novalidate>
-            <div class="form-group">
-              <label class="form-label" for="name">Your name</label>
-              <input class="form-input" type="text" id="name" name="name" placeholder="Priya Sharma" required maxlength="120">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="email">Email address</label>
-              <input class="form-input" type="email" id="email" name="email" placeholder="priya@startup.com" required maxlength="200">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="type">Reason for reaching out</label>
-              <select class="form-select" id="type" name="type">
-                <option value="">Select one</option>
-                <option>Full-time PM or Product Owner role</option>
-                <option>AI Product Manager role</option>
-                <option>Technical Product Manager role</option>
-                <option>Product Owner role</option>
-                <option>Recruiter screening call</option>
-                <option>Hiring manager conversation</option>
-                <option>Resume request</option>
-                <option>Something else</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="message">Tell me about the role</label>
-              <textarea class="form-textarea" id="message" name="message" placeholder="Share the role, company context, interview step, or JD link." required maxlength="3000"></textarea>
-            </div>
-
-            <button type="submit" class="btn btn--primary contact__submit" id="submitBtn">Send message</button>
+            <p class="tool-form__note">The match runs in your browser. The written summary below it comes from my AI assistant.</p>
           </form>
-
-          <div class="form-success" id="formSuccess">
-            <div class="form-success__icon">Success</div>
-            <div class="form-success__title">Message received.</div>
-            <div class="form-success__body">I will get back to you as quickly as I can.</div>
+          <div class="tool-out" id="jdOutput" aria-live="polite">
+            <div class="tool-out__empty">
+              <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="40"/></svg>
+              <p>Your match appears here: every requirement I recognise, with the proof beside it.</p>
+            </div>
           </div>
+        </div>
+
+        <!-- Ask -->
+        <div class="tabs__panel" role="tabpanel" id="tab-chat" aria-labelledby="tabbtn-chat" hidden>
+          <div class="tool-form">
+            <p class="tool-form__title">Start with one of these</p>
+            <div class="prompts">
+              <button type="button" data-prompt>I want to hire you for a full-time PM role. What should I know first?</button>
+              <button type="button" data-prompt>Should our product use RAG, agents, or something simpler?</button>
+              <button type="button" data-prompt>What kinds of AI product problems do you solve best?</button>
+              <button type="button" data-prompt>Can you help us move from idea to MVP in four weeks?</button>
+            </div>
+          </div>
+
+          <div class="chat">
+            <div class="chat__head">
+              <img src="assets/portrait-400.webp" alt="" width="44" height="44" loading="lazy">
+              <div>
+                <strong>Senthil's AI assistant</strong>
+                <p id="groqModeLabel">Free shared access</p>
+              </div>
+              <button class="textbtn" id="keySettingsBtn" type="button" aria-expanded="false" aria-controls="keyPanel">API key</button>
+            </div>
+            <div class="chat__key" id="keyPanel" hidden>
+              <p id="keyModeText">Free shared access, 10 requests per hour. Add your own key for unlimited use.</p>
+              <div class="chat__key-row">
+                <label class="sr-only" for="keyInput">Groq API key</label>
+                <input type="password" id="keyInput" placeholder="gsk_..." autocomplete="off" maxlength="200">
+                <button class="btn btn--small" type="button" id="keySaveBtn">Save key</button>
+              </div>
+              <p class="field__error" id="keyInputError" hidden></p>
+              <p>Your key stays in this browser and is sent only to Groq.</p>
+              <details>
+                <summary>How to get a free Groq key</summary>
+                <ol>
+                  <li>Go to <strong>console.groq.com</strong> and create a free account.</li>
+                  <li>Open <strong>API Keys</strong> and choose <strong>Create API Key</strong>.</li>
+                  <li>Copy the key, which starts with <code>gsk_</code>, and paste it above.</li>
+                </ol>
+              </details>
+              <button class="textbtn" type="button" id="keyClearBtn" hidden>Remove saved key</button>
+            </div>
+            <div class="chat__log" id="chatMessages" role="log" aria-live="polite" tabindex="0" aria-label="Conversation">
+              <div class="msg msg--assistant"><p>Ask about my experience, my AI product work, or whether I'd fit your team.</p></div>
+            </div>
+            <form class="chat__input" id="chatForm">
+              <label class="sr-only" for="chatInput">Your question</label>
+              <textarea id="chatInput" rows="2" maxlength="2000" placeholder="Ask a question"></textarea>
+              <button class="btn btn--primary" type="submit" id="chatSend">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Scope -->
+        <div class="tabs__panel" role="tabpanel" id="tab-scoper" aria-labelledby="tabbtn-scoper" hidden>
+          <form class="tool-form" id="scoperForm" novalidate>
+            <div class="field">
+              <label for="scoperIdea">What does your product do?</label>
+              <textarea id="scoperIdea" rows="4" maxlength="3000" placeholder="An AI workflow that helps operations teams sort exceptions and route them."></textarea>
+              <p class="field__error" id="scoperIdeaError" hidden></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="scoperStage">Stage</label>
+                <select id="scoperStage">
+                  <option value="idea">Just an idea</option>
+                  <option value="validated">Validated, no code yet</option>
+                  <option value="early">Early product live</option>
+                  <option value="scaling">Scaling team</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="scoperTeam">Team size</label>
+                <select id="scoperTeam">
+                  <option value="solo">Solo founder</option>
+                  <option value="small">2 to 5 people</option>
+                  <option value="medium">6 to 20 people</option>
+                  <option value="large">20+ people</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="scoperChallenge">Biggest challenge (optional)</label>
+              <input type="text" id="scoperChallenge" maxlength="300" placeholder="Not sure if we need AI at all">
+            </div>
+            <div class="tool-form__row">
+              <button class="btn btn--primary" type="submit" id="scoperBtn">Scope it</button>
+            </div>
+          </form>
+          <div class="tool-out" id="scoperOutput" aria-live="polite">
+            <div class="tool-out__empty">
+              <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="40"/></svg>
+              <p>You'll get a read on the problem, a stack, a three-week plan, the top risks, and my honest take.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METHOD ============ -->
+  <section class="method" id="method" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <div class="method__head">
+        <h2 id="methodTitle">How I take AI from idea to something people use.</h2>
+        <p>Claude, RAG, MCP and agentic workflows are in every sprint I run. The order below is what keeps them useful.</p>
+      </div>
+
+      <div class="loop" id="loop">
+        <div class="loop__ring" role="tablist" aria-label="Six stages" aria-orientation="horizontal">
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <circle class="loop__track" cx="200" cy="200" r="160"/>
+            <circle class="loop__progress" cx="200" cy="200" r="160" pathLength="6"/>
+          </svg>
+          <button role="tab" type="button" data-step="0" aria-selected="true" aria-controls="loopPanel" aria-label="Stage 1, Discover">1</button>
+          <button role="tab" type="button" data-step="1" aria-selected="false" aria-controls="loopPanel" aria-label="Stage 2, Design" tabindex="-1">2</button>
+          <button role="tab" type="button" data-step="2" aria-selected="false" aria-controls="loopPanel" aria-label="Stage 3, Build" tabindex="-1">3</button>
+          <button role="tab" type="button" data-step="3" aria-selected="false" aria-controls="loopPanel" aria-label="Stage 4, Evaluate" tabindex="-1">4</button>
+          <button role="tab" type="button" data-step="4" aria-selected="false" aria-controls="loopPanel" aria-label="Stage 5, Launch" tabindex="-1">5</button>
+          <button role="tab" type="button" data-step="5" aria-selected="false" aria-controls="loopPanel" aria-label="Stage 6, Improve" tabindex="-1">6</button>
+          <p class="loop__name" id="loopName" aria-hidden="true">Discover</p>
+        </div>
+        <div class="loop__panel" id="loopPanel" role="tabpanel" aria-live="polite">
+          <div data-panel="0">
+            <h3>Start with the problem, not the model.</h3>
+            <ul><li>Find the user's pain and what it costs the business</li><li>Check the data is ready and what limits the workflow</li><li>Agree on success metrics before architecture</li></ul>
+          </div>
+          <div data-panel="1" hidden>
+            <h3>Design trust and fallbacks early.</h3>
+            <ul><li>Map the journey and where people step in</li><li>Set confidence thresholds and human review</li><li>Turn ambiguity into a clear MVP scope and PRD</li></ul>
+          </div>
+          <div data-panel="2" hidden>
+            <h3>Turn the intent into a working system.</h3>
+            <ul><li>Prototype RAG, agents and tool-calling flows</li><li>Connect APIs, context sources and automation</li><li>Design around real latency and data limits</li></ul>
+          </div>
+          <div data-panel="3" hidden>
+            <h3>Measure quality where users feel the risk.</h3>
+            <ul><li>Check accuracy, hallucination and trust signals</li><li>Confirm people finish the task and the business gains</li><li>Find failure patterns before scale does</li></ul>
+          </div>
+          <div data-panel="4" hidden>
+            <h3>Ship with feedback built in.</h3>
+            <ul><li>Release the MVP with clear usage tracking</li><li>Agree with stakeholders on what we want to learn</li><li>Turn pilot behaviour into roadmap decisions</li></ul>
+          </div>
+          <div data-panel="5" hidden>
+            <h3>Let product signals steer.</h3>
+            <ul><li>Improve retention, automation rate and confidence</li><li>Fix the next bottleneck, not a random feature</li><li>Keep going until the value lasts</li></ul>
+          </div>
+          <button class="textbtn" type="button" id="loopNext">Next stage</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="builder" id="systems" aria-labelledby="builderTitle">
+    <div class="wrap builder__grid">
+      <div class="builder__ask">
+        <h2 id="builderTitle">RAG, agents, or something simpler?</h2>
+        <p>Tell me what the product needs. I'll show the smallest system that does it.</p>
+        <fieldset class="toggles" id="needs">
+          <legend class="sr-only">What the product needs</legend>
+          <label class="toggle"><input type="checkbox" value="data" checked><span class="toggle__track" aria-hidden="true"></span><span><strong>Answers from your own data</strong>Support bots, knowledge bases, document questions</span></label>
+          <label class="toggle"><input type="checkbox" value="action"><span class="toggle__track" aria-hidden="true"></span><span><strong>Several steps done for the user</strong>Workflow automation, calling APIs, live decisions</span></label>
+          <label class="toggle"><input type="checkbox" value="risk"><span class="toggle__track" aria-hidden="true"></span><span><strong>Decisions where mistakes hurt</strong>Health, money, compliance, hiring</span></label>
+        </fieldset>
+      </div>
+      <div class="builder__out" aria-live="polite">
+        <p class="builder__verdict" id="verdict">Use RAG.</p>
+        <ol class="pipe" id="pipe"></ol>
+        <p class="builder__why" id="verdictWhy"></p>
+      </div>
+    </div>
+
+    <div class="wrap rules" id="thinking">
+      <details>
+        <summary>Five questions I ask before writing a PRD</summary>
+        <ol>
+          <li>Is this a real user need, or an AI use case looking for a problem?</li>
+          <li>How good is the data, and can a model work with what exists today?</li>
+          <li>Can the model hallucinate into a critical part of the journey?</li>
+          <li>What happens when the AI fails or isn't confident?</li>
+          <li>Is the wait acceptable at this exact moment for the user?</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Where AI helps and where people decide</summary>
+        <p>AI handles scaffolding, classification, test generation and documentation. People decide architecture, security, UX, final QA and product direction. That boundary goes in the PRD, so engineers don't have to guess it mid-sprint.</p>
+      </details>
+      <details>
+        <summary>How I evaluate an AI feature</summary>
+        <p>Like any product problem: accuracy, latency, acceptance and business relevance. A test set gives scores, scores show error patterns, and each pattern becomes a product fix.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="experience" id="experience" aria-labelledby="expTitle">
+    <div class="wrap">
+      <div class="experience__head">
+        <h2 id="expTitle">Engineer, then founder, then AI product lead.</h2>
+        <p>Select any row for the details.</p>
+      </div>
+
+      <div class="tl" id="timeline">
+        <div class="tl__axis" aria-hidden="true"></div>
+        <ol>
+          <li class="tl__row" data-kind="engineer" style="--s:2014.75;--e:2016.5">
+            <button type="button" aria-expanded="false"><span class="tl__name">Mindtree, for P&amp;G<small>Software engineer</small></span><span class="tl__track"><i></i></span><span class="tl__when">Oct 2014 to Jun 2016</span></button>
+            <div class="tl__more"><div><p>Built digital experience components across 20+ localised product sites in a global enterprise.</p></div></div>
+          </li>
+          <li class="tl__row" data-kind="engineer" style="--s:2017.58;--e:2019">
+            <button type="button" aria-expanded="false"><span class="tl__name">University of Houston<small>Graduate coursework, computer science</small></span><span class="tl__track"><i></i></span><span class="tl__when">Aug 2017 to Dec 2018</span></button>
+            <div class="tl__more"><div><p>Graduate-level coursework in computer science, after a Bachelor of Engineering in Computer Science from Anna University. I lived and worked in the US from 2017 to 2022.</p></div></div>
+          </li>
+          <li class="tl__row" data-kind="engineer" style="--s:2018.67;--e:2019">
+            <button type="button" aria-expanded="false"><span class="tl__name">Element Blue<small>Sitecore consultant</small></span><span class="tl__track"><i></i></span><span class="tl__when">Sep to Dec 2018</span></button>
+            <div class="tl__more"><div><p>Improved content operations and CMS automation for enterprise clients. Key workflows took 85% less time.</p></div></div>
+          </li>
+          <li class="tl__row" data-kind="engineer" style="--s:2019;--e:2019.5">
+            <button type="button" aria-expanded="false"><span class="tl__name">TARDIS Corporation<small>Research consultant</small></span><span class="tl__track"><i></i></span><span class="tl__when">Jan to Jun 2019</span></button>
+            <div class="tl__more"><div><p>Worked on enterprise data models and research-led design for decision support systems.</p></div></div>
+          </li>
+          <li class="tl__row" data-kind="founder" style="--s:2019;--e:2027">
+            <button type="button" aria-expanded="true"><span class="tl__name">ZAS Digital<small>Co-founder and head of product</small></span><span class="tl__track"><i></i></span><span class="tl__when">2019 to now</span></button>
+            <div class="tl__more"><div>
+              <p>I lead product strategy and delivery across AI, energy, logistics, retail, healthcare-adjacent and EdTech work.</p>
+              <ul><li>15+ products shipped across 4 countries</li><li>50% average growth in user adoption, 30% lift in customer retention</li><li>AI-accelerated delivery, always under senior product and engineering review</li></ul>
+            </div></div>
+          </li>
+          <li class="tl__row" data-kind="founder" style="--s:2019.92;--e:2022.33">
+            <button type="button" aria-expanded="false"><span class="tl__name">Maanavar<small>Founder and product manager</small></span><span class="tl__track"><i></i></span><span class="tl__when">Dec 2019 to Apr 2022</span></button>
+            <div class="tl__more"><div><p>Built a school and college LMS from scratch, owning product, architecture and delivery. I learned first-hand when timing and behaviour beat product quality.</p><a href="#case-maanavar">Open the Maanavar story</a></div></div>
+          </li>
+          <li class="tl__row" data-kind="ai" style="--s:2020;--e:2027">
+            <button type="button" aria-expanded="false"><span class="tl__name">Eflex<small>Technology partner</small></span><span class="tl__track"><i></i></span><span class="tl__when">2020 to now</span></button>
+            <div class="tl__more"><div><p>A long partnership covering research, development and product growth, with AI added once the product was ready for it.</p><a href="#case-eflex">Open the Eflex story</a></div></div>
+          </li>
+          <li class="tl__row" data-kind="ai" style="--s:2024;--e:2027">
+            <button type="button" aria-expanded="false"><span class="tl__name">EduHire<small>Co-founder</small></span><span class="tl__track"><i></i></span><span class="tl__when">2024 to now</span></button>
+            <div class="tl__more"><div><p>Teacher and school hiring in Tamil Nadu, with rule-based scoring and AI-assisted screening.</p><a href="#case-eduhire">Open the EduHire story</a></div></div>
+          </li>
+          <li class="tl__row" data-kind="ai" style="--s:2026.25;--e:2027">
+            <button type="button" aria-expanded="false"><span class="tl__name">Vinaadi AI<small>Founder</small></span><span class="tl__track"><i></i></span><span class="tl__when">Apr 2026 to now</span></button>
+            <div class="tl__more"><div><p>My current product: a Tamil-first astrology platform with a calculation engine and an AI guidance layer.</p><a href="#case-vinaadi">Open the Vinaadi story</a></div></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="lead" id="capabilities">
+        <h3>What I can lead</h3>
+        <dl>
+          <div><dt>AI product strategy</dt><dd>Finding use cases, RAG workflows, agentic automation, evaluation, human-in-the-loop UX</dd></div>
+          <div><dt>Product management</dt><dd>PRDs, roadmaps, MVP definition, stakeholder alignment, agile delivery</dd></div>
+          <div><dt>Technical work</dt><dd>APIs, tool calling and MCP servers, Pinecone, Weaviate, OpenAI and Claude APIs, WebRTC, Stripe, Razorpay and PayPal</dd></div>
+          <div><dt>Growth</dt><dd>Activation, retention, funnel analysis, product-led growth, experiments</dd></div>
+          <div><dt>UX and adoption</dt><dd>Journey mapping, onboarding, trust and safety patterns, fallback and workflow design</dd></div>
+          <div><dt>Domains</dt><dd>Patient portals, clean energy, retail and e-commerce, logistics and maritime, EdTech and hiring</dd></div>
+          <div><dt>Certified in</dt><dd>Google Project Management, Sitecore development</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="quotes" id="testimonials" aria-labelledby="quotesTitle">
+    <div class="wrap">
+      <h2 id="quotesTitle" class="sr-only">What people say</h2>
+      <figure class="quote quote--lead">
+        <blockquote>Senthil has an unusually rare skill &mdash; thinks like a founder, executes like an engineer. He shapes ambiguity into buildable specs without losing the user in the process.</blockquote>
+        <figcaption>Startup founder, EdTech, India</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>AI-augmented delivery at ZAS is real, not marketing. Shipped a full MVP in 3 weeks when other agencies quoted 8. Quality held across the board.</blockquote>
+        <figcaption>Product lead, logistics, Australia</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>Brings genuine business instinct into every technical decision. Understands bottom-line impact and pushes back when items don't move the needle.</blockquote>
+        <figcaption>CTO, energy tech, USA</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap contact__grid">
+      <div>
+        <h2 id="contactTitle">Hiring for an AI product role?</h2>
+        <p>Send the role, the job description or the interview details. I'm based in Tiruppur, India, and open to working anywhere.</p>
+        <ul class="contact__links">
+          <li><button type="button" data-copy="me@senthilsivaraman.com">me@senthilsivaraman.com<small>Copy email address</small></button></li>
+          <li><a href="mailto:me@senthilsivaraman.com?subject=Resume%20request%20for%20AI%20Product%20role">Request my resume<small>Opens an email to me</small></a></li>
+          <li><a href="https://www.linkedin.com/in/senthilkumarsivaraman" target="_blank" rel="noopener noreferrer">LinkedIn<small>senthilkumarsivaraman</small></a></li>
+          <li><a href="https://zasdigital.in" target="_blank" rel="noopener noreferrer">ZAS Digital<small>zasdigital.in</small></a></li>
+        </ul>
+      </div>
+
+      <div class="contact__card">
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required maxlength="120">
+            <p class="field__error" id="nameError" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required maxlength="200">
+            <p class="field__error" id="emailError" hidden></p>
+          </div>
+          <div class="field">
+            <label for="type">What's this about? (optional)</label>
+            <select id="type" name="type">
+              <option value="">Choose one</option>
+              <option>AI Product Manager role</option>
+              <option>Technical Product Manager role</option>
+              <option>Product Owner role</option>
+              <option>Recruiter screening call</option>
+              <option>Hiring manager conversation</option>
+              <option>Resume request</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Tell me about the role</label>
+            <textarea id="message" name="message" rows="5" required maxlength="3000"></textarea>
+            <p class="field__error" id="messageError" hidden></p>
+          </div>
+          <button type="submit" class="btn btn--primary" id="submitBtn">Send message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+        <div class="contact__done" id="formSuccess" hidden tabindex="-1">
+          <h3>Message sent.</h3>
+          <p>I'll reply to the email address you gave me as soon as I can.</p>
         </div>
       </div>
     </div>
@@ -1236,19 +644,132 @@
 </main>
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <p>© 2026 Senthilkumar Sivaraman</p>
-    <div class="footer__links">
-      <a href="#projects">Work</a>
-      <a href="#thinking">Thinking</a>
-      <a href="#ai-advisor" data-open-tab="jd">Match JD</a>
-      <a href="https://www.linkedin.com/in/senthilkumarsivaraman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://zasdigital.in" target="_blank" rel="noopener noreferrer">ZAS Digital</a>
-      <a href="mailto:me@senthilsivaraman.com">Email</a>
-    </div>
+  <div class="wrap">
+    <p class="footer__hello" lang="ta">வணக்கம்</p>
+    <p>That's hello in Tamil. Try typing "vanakkam" anywhere on this page.</p>
+    <p class="footer__legal">&copy; 2026 Senthilkumar Sivaraman</p>
   </div>
 </footer>
 
-<script src="main.js"></script>
+<!-- ============ MOBILE DOCK ============ -->
+<nav class="dock" aria-label="Quick actions">
+  <a href="#projects" data-section="projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9v7H4zM15 4h5v7h-5zM4 13h5v7H4zM11 13h9v7h-9z"/></svg>Work</a>
+  <a href="#ai-advisor" data-open-tab="jd" data-section="ai-advisor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Match</a>
+  <a href="#experience" data-section="experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M8 12h12M13 17h7"/></svg>Career</a>
+  <a href="#contact" data-section="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Contact</a>
+</nav>
+
+<!-- ============ CASE STUDIES ============ -->
+<dialog class="case case--navy" id="case-vinaadi" data-case="vinaadi" aria-labelledby="ct-vinaadi">
+  <div class="case__demo" data-demo></div>
+  <div class="case__story">
+    <p class="case__meta">Founder, 2026 to now</p>
+    <h2 id="ct-vinaadi">Vinaadi AI</h2>
+    <p class="case__lead">A Tamil-first AI product that makes a complex tradition usable. Rules calculate, culture shapes the language, and AI gives the guidance.</p>
+    <h3>The problem</h3>
+    <p>Traditional Vedic astrology was closed to modern Tamil users: heavy with jargon, inconsistent, and not fitted to Tamil Nadu's own practice and language.</p>
+    <h3>What I decided</h3>
+    <p>Calculation first, AI second. A reliable engine (Swiss Ephemeris, Dasha rules, Gochar transits) does the maths. An AI layer then predicts, plans and cautions, which goes well beyond a chat box.</p>
+    <h3>What came of it</h3>
+    <p>A bilingual platform with public tools, a private dashboard, a family vault, a daily guidance engine and AI chat. I took it from concept to live product.</p>
+    <h3>What it shows</h3>
+    <p>I can shape domain rules, system behaviour, UX and user trust from the ground up.</p>
+  </div>
+</dialog>
+
+<dialog class="case case--mustard" id="case-eduhire" data-case="eduhire" aria-labelledby="ct-eduhire">
+  <div class="case__demo" data-demo></div>
+  <div class="case__story">
+    <p class="case__meta">Co-founder, 2024 to now</p>
+    <h2 id="ct-eduhire">EduHire</h2>
+    <p class="case__lead">A hiring product for teachers and schools in Tamil Nadu. Structured scores help schools screen faster, and AI helps teachers present themselves better.</p>
+    <h3>The problem</h3>
+    <p>Schools spent weeks screening teachers by hand, with no structured way to match subject, board, grade, location, salary and experience.</p>
+    <h3>What I decided</h3>
+    <p>The score had to be explainable, so it's rules, not a model: subject 40%, location 20%, board 20%, salary 10%, experience 10%. AI sits on top, writing screening notes, profiles, resumes and cover letters.</p>
+    <h3>What came of it</h3>
+    <p>A full platform with role-based dashboards, live video interviews over WebRTC, subscription plans, and a managed recruitment service.</p>
+    <h3>What it shows</h3>
+    <p>Marketplace thinking, explainable matching, and AI that supports human judgement in hiring.</p>
+  </div>
+</dialog>
+
+<dialog class="case case--red" id="case-recall" data-case="recall" aria-labelledby="ct-recall">
+  <div class="case__demo" data-demo></div>
+  <div class="case__story">
+    <p class="case__meta">Client product, 2024</p>
+    <h2 id="ct-recall">Recall management</h2>
+    <p class="case__lead">A compliance workflow rebuilt with OCR and machine learning. The routine documents move on their own, and people keep oversight.</p>
+    <h3>The problem</h3>
+    <p>Document review took days, and that slowed every operational response behind it.</p>
+    <h3>What I decided</h3>
+    <p>An OCR classification pipeline alerts in real time on standard cases. Anything unusual takes a separate path to a person.</p>
+    <h3>What came of it</h3>
+    <p>98% classification accuracy, and review time down from days to minutes.</p>
+    <h3>What it shows</h3>
+    <p>Practical automation under real operational limits, with a clear line for when a human steps in.</p>
+  </div>
+</dialog>
+
+<dialog class="case case--white" id="case-eflex" data-case="eflex" aria-labelledby="ct-eflex">
+  <div class="case__demo" data-demo></div>
+  <div class="case__story">
+    <p class="case__meta">Technology partner, 2020 to now</p>
+    <h2 id="ct-eflex">Eflex</h2>
+    <p class="case__lead">A long-running consumer energy product built on behaviour change. AI came later, when the product was ready for predictions.</p>
+    <h3>The problem</h3>
+    <p>People had rising utility bills but no clear view of what to change, or when.</p>
+    <h3>What I decided</h3>
+    <p>A mobile-first experience with visible usage, timely alerts and easy onboarding. AI-driven savings advice was added once there was something worth predicting.</p>
+    <h3>What came of it</h3>
+    <p>3k+ users, 25% average savings, and a partnership that has lasted years and keeps growing.</p>
+    <h3>What it shows</h3>
+    <p>Long-term ownership, and adding AI to a mature product at the right stage.</p>
+  </div>
+</dialog>
+
+<dialog class="case case--pink" id="case-enmovil" data-case="enmovil" aria-labelledby="ct-enmovil">
+  <div class="case__demo" data-demo></div>
+  <div class="case__story">
+    <p class="case__meta">Client product, 2026</p>
+    <h2 id="ct-enmovil">Enmovil AI</h2>
+    <p class="case__lead">A complex logistics AI story, turned into one clear product experience for enterprise buyers.</p>
+    <h3>The problem</h3>
+    <p>Static marketing pages couldn't explain six connected AI product chapters to enterprise prospects.</p>
+    <h3>What I decided</h3>
+    <p>Let buyers explore it: a scroll-driven experience with 17 interactive hotspots across the logistics value chain.</p>
+    <h3>What came of it</h3>
+    <p>Shipped in two weeks against an eight-week estimate, by pairing a tight product scope with AI coding agents.</p>
+    <h3>What it shows</h3>
+    <p>Speed, product storytelling, and hands-on AI-assisted delivery for a real client.</p>
+  </div>
+</dialog>
+
+<dialog class="case case--blue" id="case-maanavar" data-case="maanavar" aria-labelledby="ct-maanavar">
+  <div class="case__demo" data-demo></div>
+  <div class="case__story">
+    <p class="case__meta">Founder, 2019 to 2022</p>
+    <h2 id="ct-maanavar">Maanavar</h2>
+    <p class="case__lead">A learning platform for schools and colleges, built from Austin, Texas. I took it from research to launch, and then to a deliberate stop.</p>
+    <h3>The problem</h3>
+    <p>Schools and engineering colleges had no digital learning setup when COVID pushed them online overnight.</p>
+    <h3>What I decided</h3>
+    <p>A full LMS that felt like the social apps students already used, with courses, progress tracking, assessments, gamification, SIS and Ed-Fi planning, and guided onboarding.</p>
+    <h3>What came of it</h3>
+    <p>It went live in a few schools and engineering colleges. After COVID they lost interest in online learning, and I shelved it.</p>
+    <h3>What it shows</h3>
+    <p>End-to-end ownership, and the judgement to stop when the market signal changed.</p>
+  </div>
+</dialog>
+
+<!-- ============ COMMAND PALETTE ============ -->
+<dialog class="palette" id="palette" aria-label="Search and quick actions">
+  <div class="palette__box">
+    <input type="text" id="paletteInput" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" placeholder="Search, or ask me something" autocomplete="off" spellcheck="false" aria-label="Search, or ask me something">
+    <ul id="paletteList" role="listbox" aria-label="Results"></ul>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
 </body>
 </html>
