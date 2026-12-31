@@ -4,7 +4,9 @@
 'use strict';
 
 (function () {
-  const { reduced } = window.SK;
+  /* The product pages under /work/ use this file on its own */
+  const SK = window.SK = window.SK || {};
+  const reduced = SK.reduced || window.matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg';
 
   function svg(tag, attrs = {}, parent) {
@@ -246,7 +248,8 @@
         ui.read.setAttribute('aria-live', 'off');
         let at = Number(slider.input.value);
         timer = setInterval(() => {
-          if (!el.isConnected || !el.closest('dialog')?.open) { stop(); return; }
+          const dialog = el.closest('dialog');
+          if (!el.isConnected || (dialog && !dialog.open)) { stop(); return; }
           at += 0.6;
           if (at > 3650) at = -3650;
           slider.set(at);
@@ -696,6 +699,9 @@
     }
   };
 
-  window.SK.demos = { vinaadi, eduhire, recall, eflex, enmovil, maanavar };
-  window.SK.astro = { tropical, sidereal };
+  SK.demos = { vinaadi, eduhire, recall, eflex, enmovil, maanavar };
+  SK.astro = { tropical, sidereal };
+
+  /* A product page names its demo in the markup */
+  document.querySelectorAll('[data-demo]:not([data-demo=""])').forEach(el => SK.demos[el.dataset.demo].mount(el));
 })();

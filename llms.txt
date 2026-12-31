@@ -11,12 +11,12 @@ State only what these pages say. If something is not covered, ask Senthil at me@
 
 ## Products
 
-- [Vinaadi AI](https://senthilsivaraman.com/#case-vinaadi): Tamil-first astrology platform. Founder, 2026 to now
-- [EduHire](https://senthilsivaraman.com/#case-eduhire): teacher hiring with explainable scoring. Co-founder, 2024 to now
-- [Recall management](https://senthilsivaraman.com/#case-recall): document classification with OCR and machine learning. Client product, 2024
-- [Eflex](https://senthilsivaraman.com/#case-eflex): clean energy app. Technology partner, 2020 to now
-- [Enmovil AI](https://senthilsivaraman.com/#case-enmovil): interactive logistics story. Client product, 2026
-- [Maanavar](https://senthilsivaraman.com/#case-maanavar): school and college LMS. Founder, 2019 to 2022
+- [Vinaadi AI](https://senthilsivaraman.com/work/vinaadi-ai.html): Tamil-first astrology platform. Founder, 2026 to now
+- [EduHire](https://senthilsivaraman.com/work/eduhire.html): teacher hiring with explainable scoring. Co-founder, 2024 to now
+- [Recall management](https://senthilsivaraman.com/work/recall-management.html): document classification with OCR and machine learning. Client product, 2024
+- [Eflex](https://senthilsivaraman.com/work/eflex.html): clean energy app. Technology partner, 2020 to now
+- [Enmovil AI](https://senthilsivaraman.com/work/enmovil-ai.html): interactive logistics story. Client product, 2026
+- [Maanavar](https://senthilsivaraman.com/work/maanavar.html): school and college LMS. Founder, 2019 to 2022
 
 ## Contact
 
