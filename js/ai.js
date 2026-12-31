@@ -58,7 +58,7 @@ QUANTIFIED ACHIEVEMENTS
 AI EXPERIENCE (in order of depth)
 - Anthropic Claude: deepest experience — used in EduHire (HR agents, resume/cover letter generation agents), Vinaadi AI (interpretation layer), and multiple client projects
 - OpenAI APIs: significant experience across multiple client AI feature integrations
-- Groq (llama-3.3-70b): used in portfolio live tools and demos
+- Groq (gpt-oss-120b, previously llama-3.3-70b): used in portfolio live tools and demos
 - Broader AI work: RAG workflows, LLM agents, human-in-the-loop design, prompt engineering, AI-accelerated delivery under senior review, matching engines and scoring systems
 
 AI AND PRODUCT STRENGTHS
@@ -121,6 +121,7 @@ AVAILABILITY AND CONTACT
 
 RESPONSE STYLE
 - 3 to 6 sentences by default
+- Plain text or short bullets; no tables and no Markdown headings
 - Honest and constructive — when mentioning gaps, always pair with adjacent strength, transferable skill, or clear ability to grow quickly. Never state a gap as a flat negative.
 - Product-oriented, not buzzword-heavy
 - For hiring or outreach topics, share me@senthilsivaraman.com and +919600577410`;
@@ -140,9 +141,12 @@ async function callGroq(messages, maxTokens = 900) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
         body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
+          model: 'openai/gpt-oss-120b',
           temperature: 0.6,
-          max_tokens: Math.min(maxTokens, 1200),
+          /* The model thinks before it answers, and that counts towards the limit */
+          max_completion_tokens: Math.min(maxTokens, 1200) + 500,
+          reasoning_effort: 'low',
+          include_reasoning: false,
           messages
         })
       })
@@ -160,7 +164,8 @@ async function callGroq(messages, maxTokens = 900) {
   }
   const text = key ? payload.choices?.[0]?.message?.content : payload.content;
   if (!text) throw new Error('empty reply');
-  return text.trim();
+  /* Plain hyphens and spaces, so the section headings are recognised */
+  return text.replace(/[\u2010\u2011]/g, '-').replace(/[\u00a0\u202f]/g, ' ').trim();
 }
 
 function explain(error) {

@@ -1,7 +1,9 @@
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_MODEL = 'openai/gpt-oss-120b';
 const DEFAULT_MAX_TOKENS = 900;
 const MAX_ALLOWED_TOKENS = 1200;
+/* gpt-oss models think before they answer, and that counts towards the token limit */
+const REASONING_HEADROOM = 500;
 const MAX_MESSAGES = 20;
 const MAX_CONTENT_LENGTH = 24000;
 const ALLOWED_ROLES = new Set(['system', 'user', 'assistant']);
@@ -117,12 +119,17 @@ function normalizeRequest(body, env) {
     MAX_ALLOWED_TOKENS
   );
 
+  const model = env.GROQ_MODEL || DEFAULT_MODEL;
+  const reasons = model.startsWith('openai/gpt-oss-');
+
   return {
     ok: true,
     payload: {
-      model: env.GROQ_MODEL || DEFAULT_MODEL,
+      model,
       temperature: 0.6,
-      max_tokens: maxTokens,
+      max_completion_tokens: maxTokens + (reasons ? REASONING_HEADROOM : 0),
+      /* Groq rejects these two on models that don't support them */
+      ...(reasons && { reasoning_effort: 'low', include_reasoning: false }),
       messages
     }
   };
