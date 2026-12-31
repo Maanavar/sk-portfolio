@@ -5,6 +5,8 @@ const MAX_ALLOWED_TOKENS = 1200;
 const MAX_MESSAGES = 20;
 const MAX_CONTENT_LENGTH = 24000;
 const ALLOWED_ROLES = new Set(['system', 'user', 'assistant']);
+const DEFAULT_RATE_LIMIT_MAX_REQUESTS = 10;
+const DEFAULT_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 
 export default {
   async fetch(request, env) {
@@ -32,6 +34,10 @@ export default {
       return jsonResponse({ error: 'Missing GROQ_API_KEY secret.' }, 503, corsHeaders);
     }
 
+    if (!env.RATE_LIMITER) {
+      return jsonResponse({ error: 'Missing RATE_LIMITER binding.' }, 503, corsHeaders);
+    }
+
     let body;
     try {
       body = await request.json();
@@ -42,6 +48,21 @@ export default {
     const normalized = normalizeRequest(body, env);
     if (!normalized.ok) {
       return jsonResponse({ error: normalized.error }, 400, corsHeaders);
+    }
+
+    // Last check before Groq, so requests rejected above never use up the limit.
+    let limit;
+    try {
+      limit = await takeRateLimitSlot(request, env);
+    } catch (error) {
+      // Refuse rather than forward unmetered: the limit protects a shared key.
+      console.error('Rate limiter failed:', error);
+      return jsonResponse({ error: 'Rate limiter unavailable.' }, 503, corsHeaders);
+    }
+    if (!limit.allowed) {
+      const headers = new Headers(corsHeaders);
+      headers.set('Retry-After', String(Math.ceil(limit.retryAfterMs / 1000)));
+      return jsonResponse({ error: 'Rate limit reached. Try again later.' }, 429, headers);
     }
 
     const upstream = await fetch(GROQ_API_URL, {
@@ -71,6 +92,86 @@ export default {
     return jsonResponse({ content }, 200, corsHeaders);
   }
 };
+
+/**
+ * Durable Object holding one visitor's recent requests; the Worker addresses it by hashed IP.
+ * Allows RATE_LIMIT_MAX_REQUESTS in any RATE_LIMIT_WINDOW_MS (a sliding window, so there is
+ * no reset moment around which a visitor could spend the limit twice).
+ */
+export class IpRateLimiter {
+  constructor(ctx, env) {
+    this.storage = ctx.storage;
+    this.env = env;
+  }
+
+  async fetch() {
+    const now = Date.now();
+    const maxRequests = getPositiveInt(
+      this.env.RATE_LIMIT_MAX_REQUESTS,
+      DEFAULT_RATE_LIMIT_MAX_REQUESTS
+    );
+    const windowMs = this.windowMs();
+
+    // storage.kv is synchronous: with no await between the read and the write,
+    // parallel requests cannot both take the last slot.
+    const recent = this.recentRequests(now);
+    if (recent.length >= maxRequests) {
+      const retryAfterMs = recent[recent.length - maxRequests] + windowMs - now;
+      return Response.json({ allowed: false, retryAfterMs });
+    }
+
+    this.storage.kv.put('requests', [...recent, now]);
+    await this.storage.setAlarm(now + windowMs);
+    return Response.json({ allowed: true });
+  }
+
+  // Deletes the visitor's record once every request in it has left the window.
+  async alarm() {
+    const recent = this.recentRequests(Date.now());
+    if (recent.length) {
+      await this.storage.setAlarm(recent.at(-1) + this.windowMs());
+    } else {
+      await this.storage.deleteAll();
+    }
+  }
+
+  recentRequests(now) {
+    const windowStart = now - this.windowMs();
+    return (this.storage.kv.get('requests') ?? []).filter(time => time > windowStart);
+  }
+
+  windowMs() {
+    return getPositiveInt(this.env.RATE_LIMIT_WINDOW_MS, DEFAULT_RATE_LIMIT_WINDOW_MS);
+  }
+}
+
+async function takeRateLimitSlot(request, env) {
+  // Cloudflare sets CF-Connecting-IP itself, so unlike Origin a client cannot fake it.
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const key = await sha256Hex(`${env.RATE_LIMIT_SALT || ''}:${visitorNetwork(ip)}`);
+  const limiter = env.RATE_LIMITER.get(env.RATE_LIMITER.idFromName(key));
+  const response = await limiter.fetch('https://rate-limiter/');
+  return response.json();
+}
+
+// An IPv6 connection usually gets a whole /64 and can switch address at will,
+// so IPv6 visitors are limited by /64 prefix. IPv4 addresses are used as they are.
+function visitorNetwork(ip) {
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [head, tail] = ip.toLowerCase().split('::');
+  const groups = head ? head.split(':') : [];
+  if (tail !== undefined) {
+    const tailGroups = tail ? tail.split(':') : [];
+    while (groups.length + tailGroups.length < 8) groups.push('0');
+    groups.push(...tailGroups);
+  }
+  return `${groups.slice(0, 4).map(group => group.replace(/^0+(?=.)/, '')).join(':')}::/64`;
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+}
 
 function normalizeRequest(body, env) {
   if (!body || typeof body !== 'object') {
