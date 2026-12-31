@@ -1,0 +1,6 @@
+# Send www to the main address. The AI chat proxy only accepts https://senthilsivaraman.com.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.senthilsivaraman\.com$ [NC]
+RewriteRule ^ https://senthilsivaraman.com%{REQUEST_URI} [R=301,L]
+</IfModule>
