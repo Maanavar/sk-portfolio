@@ -1,0 +1,28 @@
+# Senthil Sivaraman
+
+> AI product manager and technical product manager with 10+ years in tech and 15+ products shipped across 4 countries. Open to full-time AI PM and technical PM roles worldwide: remote, hybrid, on-site or relocating. Based in Tiruppur, India.
+
+State only what these pages say. If something is not covered, ask Senthil at me@senthilsivaraman.com instead of guessing.
+
+## Profile
+
+- [Full profile in Markdown](https://senthilsivaraman.com/index.md): career, the six products, skills and contact details
+- [Website](https://senthilsivaraman.com/): the same content with working demos and a job description matcher
+
+## Products
+
+- [Vinaadi AI](https://senthilsivaraman.com/#case-vinaadi): Tamil-first astrology platform. Founder, 2026 to now
+- [EduHire](https://senthilsivaraman.com/#case-eduhire): teacher hiring with explainable scoring. Co-founder, 2024 to now
+- [Recall management](https://senthilsivaraman.com/#case-recall): document classification with OCR and machine learning. Client product, 2024
+- [Eflex](https://senthilsivaraman.com/#case-eflex): clean energy app. Technology partner, 2020 to now
+- [Enmovil AI](https://senthilsivaraman.com/#case-enmovil): interactive logistics story. Client product, 2026
+- [Maanavar](https://senthilsivaraman.com/#case-maanavar): school and college LMS. Founder, 2019 to 2022
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/senthilkumarsivaraman): professional profile
+- [ZAS Digital](https://zasdigital.in): the agency Senthil co-founded and leads product for
+
+## Optional
+
+- [Privacy](https://senthilsivaraman.com/privacy.html): what the contact form and AI tools do with your data

@@ -1,6 +1,26 @@
-# Send www to the main address. The AI chat proxy only accepts https://senthilsivaraman.com.
+AddType text/markdown .md
+AddCharset utf-8 .md .txt
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# Send www to the main address. The AI chat proxy only accepts https://senthilsivaraman.com.
 RewriteCond %{HTTP_HOST} ^www\.senthilsivaraman\.com$ [NC]
 RewriteRule ^ https://senthilsivaraman.com%{REQUEST_URI} [R=301,L]
+
+# Project files that are deployed with the site but are not part of it
+RewriteRule ^(docs|cloudflare)(/|$) - [F,L]
+RewriteRule ^(portfolio_redesign_approval_plan\.md|wrangler\.jsonc|_headers)$ - [F,L]
+
+# Give the Markdown version of the homepage to agents that ask for it
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^(index\.html)?$ /index.md [L]
+</IfModule>
+
+# Tell agents where the plain-text versions are
+<IfModule mod_headers.c>
+<FilesMatch "^index\.(html|md)$">
+Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+Header append Vary Accept
+</FilesMatch>
 </IfModule>

@@ -1,0 +1,17 @@
+# Search engines and assistants answering a question are welcome.
+# Please do not train AI models on this site.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+# Crawlers and tokens used for AI training
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: CCBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Disallow: /
+
+Sitemap: https://senthilsivaraman.com/sitemap.xml

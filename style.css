@@ -937,6 +937,16 @@ h3 { font-size: var(--t-l); font-weight: 650; line-height: 1.2; }
 .footer__hello { font-size: clamp(3.5rem, 14vw, 12rem); font-weight: 750; line-height: 1.15; color: var(--mustard); }
 .footer__legal { margin-top: 28px; font-size: var(--t-s); }
 
+/* ---------- Plain text pages, such as privacy ---------- */
+
+.page__top { padding-block: 14px; }
+.page { padding-block: clamp(32px, 5vw, 72px) var(--band-y); }
+.page > * { max-width: 64ch; }
+.page h1 { margin-bottom: 20px; font-size: var(--t-2xl); font-weight: 750; line-height: 1.1; }
+.page h2 { margin: 40px 0 8px; font-size: var(--t-l); font-weight: 700; line-height: 1.25; }
+.page p + p { margin-top: 14px; }
+.page .page__note { margin-top: 48px; color: var(--ink-2); font-size: var(--t-s); }
+
 /* ---------- Palette, toast, dock ---------- */
 
 .palette { width: min(640px, calc(100vw - 32px)); max-height: 70vh; margin: 12vh auto auto; padding: 0; border: 0; background: var(--surface); color: var(--ink); }
