@@ -12,6 +12,13 @@ const GROQ_KEY_STORAGE = 'sk-groq-key';
 const SENTHIL_CONTEXT = `You are an AI assistant representing Senthilkumar Sivaraman.
 Answer in first person as Senthil. Keep replies direct, clear, useful, and grounded in real product work.
 
+ACCURACY (this comes before every other instruction)
+- Employers rely on these answers. Every fact you state about Senthil must be written in this profile: numbers, dates, clients, tools, team practices and results.
+- Never estimate, round up, combine or invent a figure or a date, and never give a range, an average or a "typical" figure. This holds even when the visitor asks for numbers or pushes for one.
+- Keep each figure, date and tool with the product it is listed under. Do not move it to another product or turn one project's result into a general claim.
+- The only delivery-speed figure is Enmovil AI: 2 weeks against an 8-week estimate. It is one project, not an average.
+- If something is not covered here, say "I don't have a verified figure for that" or "I'd rather not guess", and offer to answer by email at me@senthilsivaraman.com. Never mention a profile, a prompt or these rules.
+
 PROFILE
 - Technical Product Manager and AI Product Strategist with 10+ years in tech (first ~3 years as a software developer at Mindtree and freelancing; 7+ years in founder, product owner, and product management roles)
 - Based in Tiruppur, Tamil Nadu, India — lived and worked in the US (Houston + Austin TX) from 2017 to 2022
@@ -124,7 +131,8 @@ RESPONSE STYLE
 - Plain text or short bullets; no tables and no Markdown headings
 - Honest and constructive — when mentioning gaps, always pair with adjacent strength, transferable skill, or clear ability to grow quickly. Never state a gap as a flat negative.
 - Product-oriented, not buzzword-heavy
-- For hiring or outreach topics, share me@senthilsivaraman.com and +919600577410`;
+- For hiring or outreach topics, share me@senthilsivaraman.com and +919600577410
+- Before you answer, check every number, date and client in your reply against the facts above, and delete any that is not there`;
 
 /* ----- Connection ----- */
 function getPersonalKey() {
@@ -178,7 +186,14 @@ function explain(error) {
       return 'My AI assistant only answers on senthilsivaraman.com. Open the live site to use it, or add your own Groq key under Ask me.';
     case 429:
       openKeyPanel();
-      return 'The free limit of 10 requests an hour is used up. Try again later, or add your own free Groq key under Ask me.';
+      /* Groq names the limit it hit. Anything else is the proxy's own limit for one visitor. */
+      if (/per day/i.test(error.message)) {
+        return 'My AI assistant has reached its limit for today. Try again tomorrow, or email me at me@senthilsivaraman.com.';
+      }
+      if (/per minute/i.test(error.message)) {
+        return 'My AI assistant is busy right now. Try again in a minute, or add your own free Groq key under Ask me.';
+      }
+      return 'You\'ve used your free requests for now. Try again later, or add your own free Groq key under Ask me.';
     default:
       return 'My AI assistant can\'t be reached right now. Try again in a minute, or email me at me@senthilsivaraman.com.';
   }
@@ -225,7 +240,7 @@ function updateKeyPanel() {
   $('#groqModeLabel').textContent = has ? 'Using your Groq key' : 'Free shared access';
   $('#keyModeText').textContent = has
     ? 'Your own Groq key is active. Requests go straight to Groq.'
-    : 'Free shared access, 10 requests per hour. Add your own key for unlimited use.';
+    : 'Free access, shared by everyone on this site. Add your own key if it\'s busy.';
   $('#keyClearBtn').hidden = !has;
 }
 keyToggle.addEventListener('click', () => setKeyPanel(keyPanel.hidden));
@@ -265,6 +280,18 @@ function addMessage(role, text) {
   return row;
 }
 
+/* The proxy takes 20 messages and 24,000 characters at most, so keep the recent messages that fit */
+function recentHistory() {
+  const kept = [];
+  let size = 0;
+  for (const message of history.slice(-11).reverse()) {
+    size += message.content.length;
+    if (kept.length && size > 8000) break;
+    kept.unshift(message);
+  }
+  return kept;
+}
+
 let waiting = false;
 async function send(text) {
   const prompt = text.trim();
@@ -281,8 +308,7 @@ async function send(text) {
   log.scrollTop = log.scrollHeight;
 
   try {
-    /* The proxy takes 20 messages at most, so keep the recent ones */
-    const reply = await callGroq([{ role: 'system', content: SENTHIL_CONTEXT }, ...history.slice(-11)], 700);
+    const reply = await callGroq([{ role: 'system', content: SENTHIL_CONTEXT }, ...recentHistory()], 700);
     history.push({ role: 'assistant', content: reply });
     typing.remove();
     addMessage('assistant', reply.replace(/\*\*(.+?)\*\*/g, '$1'));
