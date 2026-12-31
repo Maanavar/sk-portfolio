@@ -7,11 +7,15 @@ Allow: /
 # Crawlers and tokens used for AI training
 User-agent: GPTBot
 User-agent: ClaudeBot
-User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
 User-agent: CCBot
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Disallow: /
+
+# Google uses one setting for Gemini answers and Gemini training.
+# It is allowed so the Gemini app can use this site in its answers.
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://senthilsivaraman.com/sitemap.xml
