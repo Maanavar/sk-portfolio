@@ -20,7 +20,8 @@ RewriteRule ^(index\.html)?$ /index.md [L]
 # Tell agents where the plain-text versions are
 <IfModule mod_headers.c>
 <FilesMatch "^index\.(html|md)$">
-Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+# No quotes inside the value: LiteSpeed sends the backslashes that would escape them
+Header set Link "</llms.txt>; rel=alternate, </index.md>; rel=alternate"
 Header append Vary Accept
 </FilesMatch>
 </IfModule>
