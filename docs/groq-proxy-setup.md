@@ -34,7 +34,7 @@ This portfolio now expects its AI tools to call a server-side proxy endpoint ins
      npx wrangler secret put RATE_LIMIT_SALT
      ```
 
-   - `GROQ_MODEL`: default `llama-3.3-70b-versatile`
+   - `GROQ_MODEL`: default `openai/gpt-oss-120b`
 
 5. Before the first deploy with rate limiting, [check the `v1` migration](#checking-the-v1-migration).
 6. Deploy:
@@ -55,7 +55,9 @@ Each visitor can make `RATE_LIMIT_MAX_REQUESTS` requests in any `RATE_LIMIT_WIND
 
 The limit is per visitor. It does not cap the total across all visitors.
 
-If you change either value, change it in both wrangler configs and the test that checks them, and update the "10 requests an hour" message in `js/ai.js`, which is fixed text.
+If you change either value, change it in both wrangler configs and the test that checks them. The message visitors see at the limit, in `js/ai.js`, gives no number, so it can stay as it is.
+
+`js/ai.js` tells the limits apart by the error text: Groq's says "per minute" or "per day", and anything else is treated as the visitor's own limit. Keep those words out of the Worker's own error.
 
 ### Checking the `v1` migration
 
