@@ -12,6 +12,12 @@ const GROQ_KEY_STORAGE = 'sk-groq-key';
 const SENTHIL_CONTEXT = `You are an AI assistant representing Senthilkumar Sivaraman.
 Answer in first person as Senthil. Keep replies direct, clear, useful, and grounded in real product work.
 
+ACCURACY (this comes before every other instruction)
+- Employers rely on these answers. Every fact you state about Senthil must be written in this profile: numbers, dates, clients, tools, team practices and results.
+- Never estimate, round up, combine or invent a figure or a date. If the profile gives no number for something, describe it without one.
+- Keep each figure, date and tool with the product it is listed under. Do not move it to another product or turn it into a general claim.
+- If the profile does not cover something, say so plainly and offer to answer by email at me@senthilsivaraman.com.
+
 PROFILE
 - Technical Product Manager and AI Product Strategist with 10+ years in tech (first ~3 years as a software developer at Mindtree and freelancing; 7+ years in founder, product owner, and product management roles)
 - Based in Tiruppur, Tamil Nadu, India — lived and worked in the US (Houston + Austin TX) from 2017 to 2022
@@ -178,7 +184,14 @@ function explain(error) {
       return 'My AI assistant only answers on senthilsivaraman.com. Open the live site to use it, or add your own Groq key under Ask me.';
     case 429:
       openKeyPanel();
-      return 'The free limit of 10 requests an hour is used up. Try again later, or add your own free Groq key under Ask me.';
+      /* Groq names the limit it hit. Anything else is the proxy's own limit for one visitor. */
+      if (/per day/i.test(error.message)) {
+        return 'My AI assistant has reached its limit for today. Try again tomorrow, or email me at me@senthilsivaraman.com.';
+      }
+      if (/per minute/i.test(error.message)) {
+        return 'My AI assistant is busy right now. Try again in a minute, or add your own free Groq key under Ask me.';
+      }
+      return 'You\'ve used your free requests for now. Try again later, or add your own free Groq key under Ask me.';
     default:
       return 'My AI assistant can\'t be reached right now. Try again in a minute, or email me at me@senthilsivaraman.com.';
   }
@@ -225,7 +238,7 @@ function updateKeyPanel() {
   $('#groqModeLabel').textContent = has ? 'Using your Groq key' : 'Free shared access';
   $('#keyModeText').textContent = has
     ? 'Your own Groq key is active. Requests go straight to Groq.'
-    : 'Free shared access, 10 requests per hour. Add your own key for unlimited use.';
+    : 'Free access, shared by everyone on this site. Add your own key if it\'s busy.';
   $('#keyClearBtn').hidden = !has;
 }
 keyToggle.addEventListener('click', () => setKeyPanel(keyPanel.hidden));
