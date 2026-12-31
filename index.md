@@ -12,6 +12,7 @@ Open to full-time AI PM and technical PM roles worldwide: remote, hybrid, on-sit
 
 ### Vinaadi AI
 Founder, April 2026 to now. A Tamil-first astrology platform where rules do the maths and AI explains it.
+Page: https://senthilsivaraman.com/work/vinaadi-ai.html
 
 - Problem: traditional Vedic astrology was closed to modern Tamil users: heavy with jargon, inconsistent, and not fitted to Tamil Nadu's own practice and language.
 - Decision: calculation first, AI second. A reliable engine (Swiss Ephemeris, Dasha rules, Gochar transits) does the maths. An AI layer then predicts, plans and cautions.
@@ -19,6 +20,7 @@ Founder, April 2026 to now. A Tamil-first astrology platform where rules do the 
 
 ### EduHire
 Co-founder, 2024 to now. A hiring product for teachers and schools in Tamil Nadu.
+Page: https://senthilsivaraman.com/work/eduhire.html
 
 - Problem: schools spent weeks screening teachers by hand, with no structured way to match them.
 - Decision: an explainable score made of rules, not a model: subject 40%, location 20%, board 20%, salary 10%, experience 10%. AI writes screening notes, profiles, resumes and cover letters.
@@ -26,6 +28,7 @@ Co-founder, 2024 to now. A hiring product for teachers and schools in Tamil Nadu
 
 ### Recall management
 Client product, 2024. A compliance workflow rebuilt with OCR and machine learning.
+Page: https://senthilsivaraman.com/work/recall-management.html
 
 - Problem: document review took days, which slowed every operational response behind it.
 - Decision: an OCR classification pipeline alerts in real time on standard cases. Anything unusual goes to a person.
@@ -33,6 +36,7 @@ Client product, 2024. A compliance workflow rebuilt with OCR and machine learnin
 
 ### Eflex
 Technology partner, 2020 to now. A clean energy app built on behaviour change.
+Page: https://senthilsivaraman.com/work/eflex.html
 
 - Problem: people had rising utility bills but no clear view of what to change, or when.
 - Decision: a mobile-first experience with visible usage, timely alerts and easy onboarding. AI-driven savings advice was added once there was something worth predicting.
@@ -40,6 +44,7 @@ Technology partner, 2020 to now. A clean energy app built on behaviour change.
 
 ### Enmovil AI
 Client product, 2026. A logistics AI story turned into an interactive product experience for enterprise buyers.
+Page: https://senthilsivaraman.com/work/enmovil-ai.html
 
 - Problem: static marketing pages couldn't explain six connected AI product chapters.
 - Decision: a scroll-driven experience with 17 interactive hotspots across the logistics value chain.
@@ -47,6 +52,7 @@ Client product, 2026. A logistics AI story turned into an interactive product ex
 
 ### Maanavar
 Founder, December 2019 to April 2022. A learning platform for schools and colleges, built from Austin, Texas.
+Page: https://senthilsivaraman.com/work/maanavar.html
 
 - Problem: schools and engineering colleges had no digital learning setup when COVID pushed them online.
 - Decision: a full LMS that felt like the social apps students already used.

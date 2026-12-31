@@ -947,6 +947,35 @@ h3 { font-size: var(--t-l); font-weight: 650; line-height: 1.2; }
 .page p + p { margin-top: 14px; }
 .page .page__note { margin-top: 48px; color: var(--ink-2); font-size: var(--t-s); }
 
+/* ---------- Product pages under /work/ ---------- */
+
+.story__nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.story__nav nav { display: flex; gap: clamp(18px, 2.6vw, 40px); }
+.story__nav nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.story__split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); }
+.story__top { padding-block: clamp(36px, 5vw, 80px); background: var(--tile); color: var(--on); --focus: var(--on); }
+.story h1 { font-size: var(--t-2xl); font-weight: 750; line-height: 1.02; letter-spacing: -0.015em; }
+.story__lead { margin-top: 18px; font-size: var(--t-l); line-height: 1.32; max-width: 32ch; }
+.story__by { margin-top: 24px; color: var(--on-2); font-size: var(--t-s); max-width: 44ch; }
+.story__demo { display: flex; flex-direction: column; min-height: 480px; }
+html:not(.js) .story__demo { display: none; }
+.story__body { padding-block: clamp(48px, 6vw, 96px); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.story__body h2, .story__more h2 { font-size: var(--t-xl); line-height: 1.1; }
+.story__body article h2:not(:first-child) { margin-top: 40px; }
+.story__body article p { max-width: 60ch; margin-top: 10px; }
+.story__facts dl { margin-top: 14px; border-top: 2px solid var(--rule); }
+.story__facts dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; padding-block: 12px 10px; border-bottom: 2px solid var(--rule); line-height: 1.35; }
+.story__facts dt { color: var(--ink-2); }
+.story__facts dd { font-weight: 600; }
+.story__more { padding-bottom: var(--band-y); }
+.story__more ul { margin-top: 14px; border-top: 2px solid var(--rule); }
+.story__more li { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding-block: 14px 11px; border-bottom: 2px solid var(--rule); }
+.story__more li a { font-size: var(--t-l); font-weight: 650; }
+.story__more li a::after { content: ''; position: absolute; inset: 0; }
+.story__more li span { color: var(--ink-2); }
+.story__more p { margin-top: 32px; max-width: 48ch; }
+.story__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
+
 /* ---------- Palette, toast, dock ---------- */
 
 .palette { width: min(640px, calc(100vw - 32px)); max-height: 70vh; margin: 12vh auto auto; padding: 0; border: 0; background: var(--surface); color: var(--ink); }
@@ -1016,6 +1045,9 @@ html:not(.js) .case { position: static; display: grid; height: auto; }
   .case__close { background: var(--on); color: var(--tile); }
   .demo__stage { min-height: 220px; }
   .demo__stage > svg { max-height: none; }
+
+  .story__split { grid-template-columns: minmax(0, 1fr); }
+  .story__demo { min-height: 0; }
 
   .tabs__list button { flex: 1; padding-inline: 6px; text-align: center; line-height: 1.15; }
   .tabs__panel { grid-template-columns: minmax(0, 1fr); min-height: 0; margin-inline: calc(-1 * var(--gutter)); }

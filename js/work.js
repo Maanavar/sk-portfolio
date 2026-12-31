@@ -167,10 +167,11 @@
     show(id);
   }
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#case-"]');
+    /* Tiles link to real pages, so they can be shared and found by search engines */
+    const link = event.target.closest('a[data-open-case], a[href^="#case-"]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    open(link.getAttribute('href').slice(6));
+    open(link.dataset.openCase || link.getAttribute('href').slice(6));
   });
 
   /* ----- Re-order the quilt for a job description ----- */
