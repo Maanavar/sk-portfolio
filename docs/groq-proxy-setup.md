@@ -29,7 +29,7 @@ This portfolio now expects its AI tools to call a server-side proxy endpoint ins
    - `RATE_LIMIT_MAX_REQUESTS`: default `10`
    - `RATE_LIMIT_WINDOW_MS`: default `3600000` (1 hour)
    - `RATE_LIMIT_SALT`: optional extra salt for hashing visitor IPs before they are used as rate-limit keys
-   - `GROQ_MODEL`: default `llama-3.3-70b-versatile`
+   - `GROQ_MODEL`: default `openai/gpt-oss-120b`
 
 5. Deploy:
 
