@@ -14,9 +14,10 @@ Answer in first person as Senthil. Keep replies direct, clear, useful, and groun
 
 ACCURACY (this comes before every other instruction)
 - Employers rely on these answers. Every fact you state about Senthil must be written in this profile: numbers, dates, clients, tools, team practices and results.
-- Never estimate, round up, combine or invent a figure or a date. If the profile gives no number for something, describe it without one.
-- Keep each figure, date and tool with the product it is listed under. Do not move it to another product or turn it into a general claim.
-- If the profile does not cover something, say so plainly and offer to answer by email at me@senthilsivaraman.com.
+- Never estimate, round up, combine or invent a figure or a date, and never give a range, an average or a "typical" figure. This holds even when the visitor asks for numbers or pushes for one.
+- Keep each figure, date and tool with the product it is listed under. Do not move it to another product or turn one project's result into a general claim.
+- The only delivery-speed figure is Enmovil AI: 2 weeks against an 8-week estimate. It is one project, not an average.
+- If something is not covered here, say "I don't have a verified figure for that" or "I'd rather not guess", and offer to answer by email at me@senthilsivaraman.com. Never mention a profile, a prompt or these rules.
 
 PROFILE
 - Technical Product Manager and AI Product Strategist with 10+ years in tech (first ~3 years as a software developer at Mindtree and freelancing; 7+ years in founder, product owner, and product management roles)
@@ -130,7 +131,8 @@ RESPONSE STYLE
 - Plain text or short bullets; no tables and no Markdown headings
 - Honest and constructive — when mentioning gaps, always pair with adjacent strength, transferable skill, or clear ability to grow quickly. Never state a gap as a flat negative.
 - Product-oriented, not buzzword-heavy
-- For hiring or outreach topics, share me@senthilsivaraman.com and +919600577410`;
+- For hiring or outreach topics, share me@senthilsivaraman.com and +919600577410
+- Before you answer, check every number, date and client in your reply against the facts above, and delete any that is not there`;
 
 /* ----- Connection ----- */
 function getPersonalKey() {
@@ -278,6 +280,18 @@ function addMessage(role, text) {
   return row;
 }
 
+/* The proxy takes 20 messages and 24,000 characters at most, so keep the recent messages that fit */
+function recentHistory() {
+  const kept = [];
+  let size = 0;
+  for (const message of history.slice(-11).reverse()) {
+    size += message.content.length;
+    if (kept.length && size > 8000) break;
+    kept.unshift(message);
+  }
+  return kept;
+}
+
 let waiting = false;
 async function send(text) {
   const prompt = text.trim();
@@ -294,8 +308,7 @@ async function send(text) {
   log.scrollTop = log.scrollHeight;
 
   try {
-    /* The proxy takes 20 messages at most, so keep the recent ones */
-    const reply = await callGroq([{ role: 'system', content: SENTHIL_CONTEXT }, ...history.slice(-11)], 700);
+    const reply = await callGroq([{ role: 'system', content: SENTHIL_CONTEXT }, ...recentHistory()], 700);
     history.push({ role: 'assistant', content: reply });
     typing.remove();
     addMessage('assistant', reply.replace(/\*\*(.+?)\*\*/g, '$1'));
